@@ -1,0 +1,54 @@
+[{
+  "_id": {
+    "$oid": "6abd33903678efab477aed8f"
+  },
+  "name": "Balo laptop",
+  "slug": "balo-laptop",
+  "type": "balo",
+  "isActive": true
+},
+{
+  "_id": {
+    "$oid": "6abd33903678efab477aed90"
+  },
+  "name": "Balo du lịch",
+  "slug": "balo-du-lich",
+  "type": "balo",
+  "isActive": true
+},
+{
+  "_id": {
+    "$oid": "6abd33903678efab477aed91"
+  },
+  "name": "Balo thời trang",
+  "slug": "balo-thoi-trang",
+  "type": "balo",
+  "isActive": true
+},
+{
+  "_id": {
+    "$oid": "6abd33903678efab477aed92"
+  },
+  "name": "Balo học sinh",
+  "slug": "balo-hoc-sinh",
+  "type": "balo",
+  "isActive": true
+},
+{
+  "_id": {
+    "$oid": "6abd33903678efab477aed93"
+  },
+  "name": "Balo văn phòng",
+  "slug": "balo-van-phong",
+  "type": "balo",
+  "isActive": true
+},
+{
+  "_id": {
+    "$oid": "6abd33903678efab477aed94"
+  },
+  "name": "Balo thể thao",
+  "slug": "balo-the-thao",
+  "type": "balo",
+  "isActive": true
+}]

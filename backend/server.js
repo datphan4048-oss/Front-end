@@ -1,0 +1,231 @@
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const nodemailer = require('nodemailer');
+const crypto = require('crypto');
+
+const app = express();
+const PORT = 3000;
+const JWT_SECRET = 'khoa_bi_mat_du_an_balo_2005';
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+
+// Kết nối MongoDB (Kiểm tra lại tên database trong MongoDB của bạn nếu khác 'balo_shop')
+mongoose.connect('mongodb://127.0.0.1:27017/balo_shop')
+  .then(() => console.log('Đã kết nối MongoDB thành công!'))
+  .catch(err => console.error('Lỗi kết nối MongoDB:', err));
+
+// ===== PRODUCT SCHEMA & API =====
+const productSchema = new mongoose.Schema({
+  name: String,
+  price: Number,
+  salePrice: Number,
+  image: String,
+  category: mongoose.Schema.Types.Mixed,
+  brand: mongoose.Schema.Types.Mixed,
+  description: String,
+  stock: Number
+}, { strict: false, collection: 'products' });
+
+const Product = mongoose.model('Product', productSchema);
+
+// API lấy tất cả sản phẩm (dùng cho trang chủ)
+app.get('/api/products', async (req, res) => {
+  try {
+    const products = await Product.find();
+    res.json(products);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// API lấy chi tiết 1 sản phẩm + 4 sản phẩm cùng danh mục
+app.get('/api/products/:id', async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ message: 'Không tìm thấy sản phẩm!' });
+    }
+    const relatedProducts = await Product.find({
+      category: product.category,
+      _id: { $ne: product._id }
+    }).limit(4);
+
+    res.json({ product, relatedProducts });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// ===== USER SCHEMA & AUTH API (ĐỒNG BỘ MODEL CŨ) =====
+const userSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  phone: { type: String, default: '' },
+  address: { type: String, default: '' },
+  role: { type: String, enum: ['user', 'staff', 'admin'], default: 'user' },
+  isActive: { type: Boolean, default: true },
+  resetToken: { type: String, default: null },
+  resetTokenExpires: { type: Date, default: null }
+}, { timestamps: true, collection: 'users' });
+
+const User = mongoose.model('User', userSchema);
+
+// 1. Đăng ký (có kiểm tra confirmPassword + hash bcrypt)
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { name, email, phone, password, confirmPassword, address } = req.body;
+    if (password !== confirmPassword) {
+      return res.status(400).json({ message: 'Mật khẩu xác nhận không trùng khớp!' });
+    }
+    const existingUser = await User.findOne({ email: email.trim().toLowerCase() });
+    if (existingUser) {
+      return res.status(400).json({ message: 'Email này đã được sử dụng. Vui lòng chọn email khác!' });
+    }
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    await User.create({
+      name,
+      email: email.trim().toLowerCase(),
+      phone: phone || '',
+      password: hashedPassword,
+      address: address || '',
+      role: 'user'
+    });
+    res.status(201).json({ success: true, message: 'Đăng ký thành công!' });
+  } catch (error) {
+    res.status(500).json({ message: 'Có lỗi xảy ra: ' + error.message });
+  }
+});
+
+// 2. Đăng nhập (JWT + bcrypt.compare + kiểm tra isActive)
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Vui lòng nhập đầy đủ email và mật khẩu!' });
+    }
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(401).json({ message: 'Email hoặc mật khẩu không chính xác!' });
+    }
+    if (user.isActive === false) {
+      return res.status(403).json({ message: 'Tài khoản của bạn đã bị khóa. Vui lòng liên hệ quản trị viên!' });
+    }
+
+    const token = jwt.sign(
+      { id: user._id, name: user.name, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: '1d' }
+    );
+
+    res.json({
+      success: true,
+      token,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        address: user.address,
+        role: user.role
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Có lỗi máy chủ: ' + error.message });
+  }
+});
+
+// 3. Quên mật khẩu (gửi mail xác thực qua Nodemailer)
+app.post('/api/auth/forgot-password', async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ message: 'Vui lòng nhập địa chỉ email!' });
+
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (!user) return res.status(404).json({ message: 'Email này chưa được đăng ký trong hệ thống!' });
+
+    const token = crypto.randomBytes(32).toString('hex');
+    user.resetToken = token;
+    user.resetTokenExpires = Date.now() + 15 * 60 * 1000;
+    await user.save();
+
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: 'datphan4048@gmail.com',
+        pass: 'nmon rwsh bidj rxjx'
+      }
+    });
+
+    const verifyUrl = `http://localhost:3000/api/auth/verify/${token}`;
+    await transporter.sendMail({
+      from: '"Balo Shop Support" <datphan4048@gmail.com>',
+      to: user.email,
+      subject: 'Yêu cầu xác thực đăng nhập tài khoản Balo Shop',
+      html: `<div style="font-family: Arial, sans-serif; padding: 20px;">
+        <h2 style="color: #0d6efd;">Xác Thực Tài Khoản</h2>
+        <p>Xin chào <strong>${user.name}</strong>, bấm vào nút dưới để đăng nhập (hiệu lực 15 phút):</p>
+        <a href="${verifyUrl}" style="background:#0d6efd;color:#fff;padding:12px 25px;text-decoration:none;border-radius:5px;display:inline-block;">Xác Thực & Vào Website</a>
+      </div>`
+    });
+
+    res.json({ message: 'Một email xác thực đã được gửi đến hòm thư của bạn. Vui lòng kiểm tra hộp thư (cả mục Spam)!' });
+  } catch (error) {
+    res.status(500).json({ message: 'Lỗi gửi mail: ' + error.message });
+  }
+});
+
+// 4. Bấm link từ email -> cấp JWT và redirect về Angular
+app.get('/api/auth/verify/:token', async (req, res) => {
+  try {
+    const user = await User.findOne({
+      resetToken: req.params.token,
+      resetTokenExpires: { $gt: Date.now() }
+    });
+    if (!user) {
+      return res.status(400).send('<h3>Liên kết không hợp lệ hoặc đã hết hạn!</h3>');
+    }
+    const jwtToken = jwt.sign(
+      { id: user._id, name: user.name, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: '1d' }
+    );
+    user.resetToken = null;
+    user.resetTokenExpires = null;
+    await user.save();
+
+    const userJson = encodeURIComponent(JSON.stringify({
+      _id: user._id, name: user.name, email: user.email, phone: user.phone, address: user.address, role: user.role
+    }));
+    res.redirect(`http://localhost:4200/login?token=${jwtToken}&user=${userJson}`);
+  } catch (error) {
+    res.status(500).send('Lỗi xác thực.');
+  }
+});
+
+// 5. Cập nhật hồ sơ cá nhân
+app.put('/api/users/profile/:id', async (req, res) => {
+  try {
+    const { name, phone, address } = req.body;
+    const updated = await User.findByIdAndUpdate(
+      req.params.id,
+      { name, phone: phone || '', address: address || '' },
+      { new: true }
+    ).select('-password');
+    res.json(updated);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Khởi động server
+app.listen(PORT, () => {
+  console.log(`Server đang chạy tại http://localhost:${PORT}`);
+});

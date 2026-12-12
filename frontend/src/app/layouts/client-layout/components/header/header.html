@@ -1,0 +1,130 @@
+<!-- Top Announcement Bar -->
+<div class="top-promo-bar text-white py-1 px-3 small d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-4">
+      <span><i class="fa-solid fa-truck-fast me-1 text-warning"></i> Miễn phí vận chuyển đơn từ 500.000đ</span>
+      <span><i class="fa-solid fa-shield-halved me-1 text-warning"></i> Bảo hành chính hãng 24 tháng</span>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+      <span><i class="fa-solid fa-phone-volume me-1 text-warning"></i> Hotline: 1900 6868</span>
+      <span class="opacity-50">|</span>
+      <a href="#" class="text-white text-decoration-none hover-underline">Hệ thống cửa hàng</a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Sticky Header -->
+<header class="main-header sticky-top bg-white border-bottom shadow-sm">
+  <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-light py-2 py-lg-3">
+      <div class="container-fluid px-0">
+        <!-- Brand Logo -->
+        <a class="navbar-brand d-flex align-items-center gap-2 me-4" routerLink="/">
+          <img src="/img/logo_balotrang.png" alt="BaloStore Logo" height="44" class="d-inline-block object-fit-contain">
+        </a>
+
+        <!-- Mobile Right Actions (Cart + Toggler) -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <a routerLink="/cart" class="btn btn-light position-relative rounded-circle p-2" title="Giỏ hàng">
+            <i class="fa-solid fa-cart-shopping text-dark"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.65rem;">
+              0
+            </span>
+          </a>
+          <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Collapsible Content -->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <!-- Navigation Links -->
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle fw-semibold px-3 py-2 rounded-pill nav-pill-hover" href="#" role="button"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa-solid fa-bag-shopping me-1 text-teal"></i> Danh mục Balo
+              </a>
+              <ul class="dropdown-menu border-0 shadow-lg rounded-3 p-2 mt-2">
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i class="fa-solid fa-laptop me-2 text-muted"></i>Balo Laptop</a></li>
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i class="fa-solid fa-plane-departure me-2 text-muted"></i>Balo Du Lịch</a></li>
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i class="fa-solid fa-wandles me-2 text-muted"></i>Balo Thời Trang</a></li>
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i class="fa-solid fa-graduation-cap me-2 text-muted"></i>Balo Học Sinh</a></li>
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i class="fa-solid fa-briefcase me-2 text-muted"></i>Balo Văn Phòng</a></li>
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i class="fa-solid fa-dumbbell me-2 text-muted"></i>Balo Thể Thao</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold px-3 py-2 rounded-pill nav-pill-hover" routerLink="/">
+                Khuyến mãi <span class="badge bg-danger ms-1 rounded-pill" style="font-size: 0.65rem;">HOT</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold px-3 py-2 rounded-pill nav-pill-hover" routerLink="/">Bộ sưu tập mới</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link fw-semibold px-3 py-2 rounded-pill nav-pill-hover" routerLink="/">Tin tức</a>
+            </li>
+          </ul>
+
+          <!-- Search Bar -->
+          <form class="search-box d-flex align-items-center my-2 my-lg-0 me-lg-3" role="search">
+            <div class="input-group">
+              <span class="input-group-text bg-light border-end-0 rounded-start-pill ps-3 text-muted">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+              <input class="form-control bg-light border-start-0 border-end-0 shadow-none" type="search"
+                placeholder="Tìm balo laptop, du lịch..." aria-label="Tìm kiếm">
+              <button class="btn btn-teal text-white rounded-end-pill px-3 fw-medium" type="button">
+                Tìm
+              </button>
+            </div>
+          </form>
+
+          <!-- User & Cart Actions -->
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+            @if (currentUser$ | async; as user) {
+            <div class="dropdown">
+              <button class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2"
+                type="button" data-bs-toggle="dropdown">
+                <i class="fa-solid fa-circle-user fs-6 text-teal"></i>
+                <span class="fw-medium">{{ user.name }}</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-3 p-2 mt-2">
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/profile"><i class="fa-regular fa-id-card me-2"></i>Hồ sơ cá nhân</a></li>
+                <li><a class="dropdown-item rounded-2 py-2" routerLink="/cart"><i class="fa-solid fa-box me-2"></i>Đơn hàng của tôi</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <button class="dropdown-item rounded-2 py-2 text-danger" (click)="logout()">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất
+                  </button>
+                </li>
+              </ul>
+            </div>
+            } @else {
+            <a routerLink="/login" class="btn btn-outline-teal rounded-pill px-3 py-2 fw-medium text-nowrap">
+              <i class="fa-regular fa-user me-1"></i> Đăng nhập
+            </a>
+            }
+
+            <a routerLink="/cart" class="btn btn-teal text-white rounded-pill px-3 py-2 fw-medium position-relative d-none d-lg-inline-flex align-items-center gap-2 text-nowrap"
+              title="Giỏ hàng">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <span>Giỏ hàng</span>
+              <span class="badge bg-warning text-dark rounded-pill">0</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- Floating Support Button -->
+<a href="https://www.facebook.com/tan.at.54204?locale=vi_VN" target="_blank"
+  class="floating-support-btn d-flex align-items-center justify-content-center shadow-lg text-white text-decoration-none"
+  title="Hỗ trợ trực tuyến qua Facebook">
+  <i class="fa-brands fa-facebook-messenger fs-3"></i>
+</a>

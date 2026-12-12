@@ -1,0 +1,254 @@
+[{
+  "_id": {
+    "$oid": "6ac74b6b0308dc22d32a0dd4"
+  },
+  "name": "demo 2",
+  "brand": {
+    "name": "Samsonite"
+  },
+  "category": "Balo laptop",
+  "price": 2000,
+  "stock": 20,
+  "color": "Đen",
+  "material": "Polymer",
+  "description": "Bạn đang tìm kiếm một chiếc balo laptop bền bỉ, thiết kế tối giản nhưng vẫn phải vừa vặn với túi tiền? Mẫu balo laptop đến từ thương hiệu Samsonite danh tiếng chính là sự lựa chọn lý tưởng, đặc biệt phù hợp cho các bạn học sinh, sinh viên.   \r\nChất liệu Polymer cao cấp: Giúp balo có trọng lượng nhẹ, độ bền cao và khả năng chống bám bụi, bảo vệ an toàn cho laptop cùng tài liệu học tập bên trong. \r\nThiết kế thanh lịch, năng động: Tông màu Đen chủ đạo mang lại vẻ ngoài hiện đại, sạch sẽ và cực kỳ dễ phối đồ cho mọi hoàn cảnh từ đi học đến đi làm. \r\nNgăn chứa tối ưu: Kích thước tiêu chuẩn của dòng balo laptop, đủ rộng rãi để chứa máy tính cá nhân và các vật dụng cần thiết hàng ngày.   \r\nMức giá sinh viên: Mang chất lượng của thương hiệu quốc tế (Samsonite) nhưng lại có mức giá vô cùng phải chăng, đáp ứng tiêu chí \"Balo rẻ, tốt cho sinh viên\".   ",
+  "images": [
+    "/img/product/1793863410175-66852735.jpg"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-08T07:51:07.265Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-11-05T07:35:05.590Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ac74c260308dc22d32a0dd5"
+  },
+  "name": "Balo Máy Ảnh Thời Trang Adidas Vải Dù - Màu Đen   ",
+  "brand": {
+    "name": "Adidas"
+  },
+  "category": "Balo thời trang",
+  "price": 10000,
+  "stock": 10,
+  "color": "Đen",
+  "material": "Vải dù",
+  "description": "Bảo vệ chiếc máy ảnh yêu quý của bạn một cách an toàn và phong cách với mẫu Balo Máy Ảnh đến từ thương hiệu thể thao danh tiếng Adidas. Vượt ra khỏi giới hạn của một chiếc túi đựng thiết bị thông thường, sản phẩm này còn là một phụ kiện mang đậm chất \"Balo thời trang\" năng động.   \r\nChất liệu vải dù cao cấp: Balo được làm từ chất liệu vải dù bền bỉ, mang lại khả năng chống thấm nước và chống bám bụi hiệu quả, giúp bảo vệ an toàn tối đa cho máy ảnh và ống kính bên trong trước các tác động của thời tiết.   \r\nThiết kế hiện đại, cá tính: Với tông màu Đen chủ đạo, chiếc balo toát lên vẻ mạnh mẽ, sạch sẽ và cực kỳ dễ dàng phối hợp với nhiều phong cách trang phục khác nhau trong những chuyến đi tác nghiệp.   \r\nMức giá siêu hấp dẫn: Sở hữu một chiếc balo máy ảnh hàng hiệu với mức giá cực kỳ phải chăng chỉ 200.000 VNĐ, đây chắc chắn là một khoản đầu tư tuyệt vời và tiết kiệm cho những ai đam mê nhiếp ảnh.   ",
+  "images": [
+    "/img/product/1791446054369-955253214.webp"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-08T07:54:14.371Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-10-19T07:58:27.080Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ac74c790308dc22d32a0dd6"
+  },
+  "name": "Balo Máy Ảnh KF Simple Carry - Sợi Polymer Tổng Hợp",
+  "brand": {
+    "name": "Simple Carry"
+  },
+  "category": "Balo thời trang",
+  "price": 3000,
+  "stock": 10,
+  "color": "Đen",
+  "material": "Sợi polymer tổng hợp",
+  "description": "Bạn đang tìm kiếm một chiếc balo đa năng, vừa có thể mang đi làm, đi học, lại vừa bảo vệ được chiếc máy ảnh cá nhân? Balo máy ảnh KF đến từ thương hiệu uy tín Simple Carry chính là sự lựa chọn hoàn hảo dành cho bạn.\r\n\r\nChất liệu bền bỉ: Được gia công từ sợi polymer tổng hợp, balo có khả năng giữ form tốt, mang lại độ bền cao và giúp bảo vệ an toàn cho các thiết bị điện tử.\r\n\r\nThiết kế tối ưu: Tông màu Đen cơ bản mang lại sự sạch sẽ, thanh lịch và cực kỳ dễ phối đồ trong mọi hoàn cảnh.\r\n\r\nĐa năng tiện dụng: Dù thuộc dòng balo văn phòng, sản phẩm vẫn có không gian chứa đồ rộng rãi, thiết kế chống sốc phù hợp để đựng máy ảnh.\r\n\r\nGiá siêu tiết kiệm: Với mức giá cực kỳ hấp dẫn chỉ 100.000 VNĐ, đây đích thực là mẫu balo giá rẻ cho sinh viên nhưng vẫn đảm bảo chất lượng.",
+  "images": [
+    "/img/product/1791446137722-919317366.webp"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-08T07:55:37.725Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-10-19T08:00:56.205Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ac74cbb0308dc22d32a0dd7"
+  },
+  "name": "Balo Học Sinh The North Face Màu Trắng - Sợi Polymer",
+  "brand": {
+    "name": "The North Face"
+  },
+  "category": "Balo học sinh",
+  "price": 5000,
+  "stock": 10,
+  "color": "trắng",
+  "material": "sợi polymer",
+  "description": "Mô tả chi tiết sản phẩm:\r\nBạn đang tìm kiếm một chiếc balo học sinh vừa thời trang vừa bền bỉ mang thương hiệu The North Face nổi tiếng? Chiếc balo màu trắng này chính là người bạn đồng hành hoàn hảo cho chặng đường học tập của bạn.\r\n\r\nSản phẩm được làm từ chất liệu sợi polymer bền chắc, có trọng lượng nhẹ và hạn chế bám bụi bẩn. Điều này giúp balo luôn giữ được form dáng cứng cáp và bảo vệ an toàn cho sách vở, đồ đạc bên trong.\r\n\r\nVới tông màu trắng tinh khôi kết hợp cùng thiết kế tối giản, chiếc balo mang đến vẻ ngoài năng động, thanh lịch và cực kỳ dễ phối với đồng phục đến trường hay các bộ trang phục dạo phố.\r\n\r\nThuộc danh mục balo học sinh, sản phẩm có kích thước tối ưu với ngăn chứa đồ rộng rãi, đáp ứng rất tốt nhu cầu mang theo sách vở, tài liệu và các vật dụng cá nhân hàng ngày của bạn.\r\n\r\nĐặc biệt, đây là một lựa chọn cực kỳ tiết kiệm. Bạn có thể sở hữu một chiếc balo chất lượng với mức giá rất dễ chịu chỉ 200.000 VNĐ. Đây đích thực là mẫu balo giá rẻ cứu cánh cho sinh viên vào dịp cuối tháng mà vẫn đảm bảo tuyệt đối tính thẩm mỹ và độ tiện dụng.",
+  "images": [
+    "/img/product/1791446203855-244046346.jpg"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-08T07:56:43.857Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-10-19T08:03:26.360Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ac74cf20308dc22d32a0dd8"
+  },
+  "name": "Balo Thời Trang The North Face Màu Be Chất Liệu Polymer",
+  "brand": {
+    "name": "The North Face"
+  },
+  "category": "Balo thời trang",
+  "price": 6000,
+  "stock": 10,
+  "color": "Be",
+  "material": "Polymer",
+  "description": "Bạn đang tìm kiếm một phụ kiện thời trang cao cấp để thể hiện cá tính riêng? Chiếc balo thời trang mang thương hiệu The North Face đình đám này sẽ là điểm nhấn hoàn hảo cho bộ trang phục của bạn.\r\nSản phẩm được chế tác từ chất liệu polymer cao cấp, không chỉ mang lại độ bền vượt trội mà còn giữ cho form dáng balo luôn chuẩn đẹp. Chất liệu này giúp bảo vệ đồ đạc bên trong và hỗ trợ bạn dễ dàng vệ sinh, bảo quản trong suốt quá trình sử dụng. Nổi bật với tông màu be nhã nhặn kết hợp cùng những chi tiết trang trí vô cùng dễ thương trên mặt trước, chiếc balo toát lên vẻ đẹp ngọt ngào nhưng không kém phần hiện đại. \r\nThiết kế này cực kỳ phù hợp để phối cùng nhiều phong cách thời trang khác nhau khi đi chơi hay dạo phố. Với mức giá 600.000 VNĐ, sản phẩm mang đến trải nghiệm cao cấp xứng tầm thương hiệu. Vừa vặn với danh xưng vui nhộn là balo giá rẻ cho người giàu, chiếc túi này chắc chắn sẽ làm hài lòng những khách hàng yêu thích sự kết hợp giữa thiết kế độc đáo và chất lượng tuyệt hảo.",
+  "images": [
+    "/img/product/1791446258490-11725406.jpg"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-08T07:57:38.493Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-10-19T08:09:31.221Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ad07cdc32f2f456d7aecd97"
+  },
+  "name": "Balo Du Lịch Samsonite Tomahork Vải Dù Màu Đen",
+  "brand": {
+    "name": "Samsonite"
+  },
+  "category": "Balo du lịch",
+  "price": 4000,
+  "stock": 11,
+  "color": "đen",
+  "material": "Vải dù",
+  "description": "Bạn đang chuẩn bị cho những chuyến phiêu lưu dài ngày hay những chuyến công tác xa? Balo du lịch Tomahork đến từ thương hiệu cao cấp Samsonite chính là người bạn đồng hành đáng tin cậy không thể thiếu của bạn. \r\nSản phẩm được gia công tỉ mỉ từ chất liệu vải dù siêu bền, mang lại khả năng chống thấm nước tối ưu và chống sờn rách hiệu quả. Nhờ vậy, hành lý của bạn sẽ luôn được bảo vệ an toàn trước mọi điều kiện thời tiết thay đổi thất thường trong suốt chuyến đi.\r\nSở hữu tông màu đen mạnh mẽ và sạch sẽ, chiếc balo không chỉ toát lên vẻ sang trọng, hiện đại mà còn giúp bạn dễ dàng vệ sinh, hạn chế lộ vết bẩn sau những ngày dài di chuyển. Kích thước chuẩn của một chiếc balo du lịch mang đến không gian chứa đồ vô cùng rộng rãi, thiết kế nhiều ngăn phụ khoa học giúp bạn phân loại và sắp xếp đồ đạc, quần áo một cách gọn gàng.\r\nVới mức giá 2.000.000 VNĐ, balo Samsonite Tomahork là một khoản đầu tư hoàn toàn xứng đáng cho sự bền bỉ, tiện dụng và đẳng cấp. Hãy để siêu phẩm này đồng hành cùng bạn chinh phục những vùng đất mới một cách thoải mái và trọn vẹn nhất.",
+  "images": [
+    "/img/product/1792048347984-467998936.png"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-15T07:12:28.143Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-10-19T08:13:43.626Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ad4d307e8703c0ba047e19c"
+  },
+  "name": "Balo Du Lịch Khám Phá Nike Vải Dù Siêu Nhẹ",
+  "brand": {
+    "name": "Nike"
+  },
+  "category": "Balo du lịch",
+  "price": 2000,
+  "stock": 22,
+  "color": "Be",
+  "material": "Vải dù",
+  "description": "Sẵn sàng bứt phá cho mọi chuyến đi với mẫu balo du lịch mang đậm tinh thần thể thao từ thương hiệu Nike. Thiết kế trẻ trung, năng động và đa dụng này chính là người bạn đồng hành tuyệt vời dành cho các bạn sinh viên yêu thích sự xê dịch và khám phá.\r\n\r\nSản phẩm được chế tác từ chất liệu vải dù siêu nhẹ, có khả năng chống thấm nước cực tốt và rất dễ dàng vệ sinh. Balo có độ bền cao, chịu lực tốt, giúp bảo vệ an toàn cho mọi hành lý bên trong dù bạn đi phượt, dã ngoại hay du lịch dài ngày.\r\n\r\nForm dáng thể thao kết hợp cùng tông màu be thời trang mang lại vẻ ngoài cá tính nhưng vẫn cực kỳ dễ phối đồ. Thiết kế quai đeo bản rộng êm ái cùng đệm lưng thoáng khí giúp phân tán lực đều, chống đau mỏi vai và lưng khi phải mang vác nặng trong thời gian dài.\r\n\r\nVới ngăn chứa siêu rộng rãi cùng mức giá cực kỳ ưu đãi, đây là chiếc balo lý tưởng không chỉ cho những chuyến đi chơi xa mà còn cực kỳ phù hợp để các bạn sinh viên sử dụng khi về quê thăm nhà hoặc tham gia các hoạt động ngoại khóa ngoài trời.",
+  "images": [
+    "/img/product/1792332551522-595879048.png"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-18T14:09:11.668Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-10-19T08:16:08.476Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6ad5dfa34c60a93539eadbcb"
+  },
+  "name": "Balo Thời Trang Vân Đá Cẩm Thạch Khóa Rose Gold",
+  "brand": {
+    "name": "Nike"
+  },
+  "category": "Balo học sinh",
+  "price": 7000,
+  "stock": 12,
+  "color": "Trắng ",
+  "material": "Polymer",
+  "description": "Tạo điểm nhấn đầy phong cách cho trang phục hàng ngày của bạn với chiếc balo mang họa tiết vân đá cẩm thạch cực kỳ độc đáo và hiện đại. Đây là một món phụ kiện hoàn hảo dành cho những ai yêu thích vẻ đẹp tinh tế nhưng không kém phần cá tính.\r\n\r\nThiết kế của balo vô cùng nổi bật với lớp nền màu trắng xám kết hợp cùng những đường vân đá tự nhiên bắt mắt. Điểm nhấn đắt giá nhất nằm ở hệ thống khóa kéo được mạ màu vàng hồng (rose gold) thời thượng, tạo ra độ tương phản nhẹ nhàng và nâng tầm vẻ cao cấp cho tổng thể sản phẩm.\r\n\r\nKhông chỉ mang lại giá trị thẩm mỹ cao, chiếc balo còn được chế tác tỉ mỉ để luôn giữ được form dáng chuẩn mực. Không gian chứa đồ được thiết kế rất thực dụng với một ngăn chính rộng rãi, đủ để bạn mang theo đồ đạc, sách vở học tập hay tài liệu, đi kèm là một ngăn phụ phía trước rất tiện lợi cho các vật dụng cá nhân nhỏ gọn.\r\n\r\nDù bạn đang chuẩn bị đến trường, đi làm hay dạo phố cuối tuần, chiếc balo vân đá cẩm thạch này chắc chắn sẽ là mảnh ghép hoàn hảo giúp bạn thu hút mọi ánh nhìn và tự tin thể hiện gu thời trang sành điệu của riêng mình.",
+  "images": [
+    "/img/product/1792401315582-226192284.png"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-19T09:15:15.605Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6ad5e08a4c60a93539eadbcc"
+  },
+  "name": "Balo Du Lịch Thể Thao Phối Màu Cam Đen Năng Động",
+  "brand": {
+    "name": "Herschel"
+  },
+  "category": "Balo du lịch",
+  "price": 10000,
+  "stock": 22,
+  "color": "Cam",
+  "material": "Vải ",
+  "description": "Chuẩn bị cho những chuyến phiêu lưu tiếp theo của bạn với chiếc balo thể thao mang đậm chất khám phá mạnh mẽ. Sản phẩm là sự lựa chọn tuyệt vời cho các hoạt động dã ngoại, leo núi, tập luyện thể thao hay những chuyến du lịch dài ngày.\r\n\r\nThiết kế của balo vô cùng nổi bật với sự kết hợp tương phản giữa tông màu cam rực rỡ và các mảng màu đen cá tính. Không chỉ mang lại vẻ ngoài trẻ trung và tràn đầy năng lượng, cách phối màu này còn giúp bạn dễ dàng được nhận diện và đảm bảo an toàn khi tham gia các hoạt động ngoài trời.\r\n\r\nBalo được hoàn thiện từ chất liệu vải dày dặn, có độ bền cao và khả năng chống chịu thời tiết tốt để bảo vệ đồ đạc bên trong. Không gian chứa đồ được tối ưu hóa với nhiều ngăn khóa kéo rộng rãi giúp bạn dễ dàng sắp xếp hành lý, kết hợp cùng túi lưới bên hông vô cùng tiện lợi để mang theo bình nước hoặc ô dù.\r\n\r\nHệ thống quai đeo bản lớn được trang bị đệm êm ái cùng mặt lưới thoáng khí, giúp giảm tải áp lực lên vai và lưng. Thiết kế này mang lại cảm giác thoải mái tối đa, hỗ trợ bạn di chuyển liên tục trong thời gian dài mà không bị đau mỏi, xứng đáng là người bạn đồng hành đáng tin cậy trên mọi nẻo đường.",
+  "images": [
+    "/img/product/1792401546444-777691970.png"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-10-19T09:19:06.491Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6aec2f28428ea728cd9df194"
+  },
+  "name": "demo 1",
+  "brand": {
+    "name": "Nike"
+  },
+  "category": "Balo laptop",
+  "price": 2000,
+  "stock": 20,
+  "color": "Be",
+  "material": "Polymer",
+  "description": "2123",
+  "images": [
+    "/img/product/1793863464127-425784812.jpg"
+  ],
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-11-05T07:24:24.213Z"
+  },
+  "__v": 0,
+  "updatedAt": {
+    "$date": "2026-11-05T07:32:51.307Z"
+  }
+}]

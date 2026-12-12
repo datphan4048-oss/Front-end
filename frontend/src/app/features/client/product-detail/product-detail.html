@@ -1,0 +1,152 @@
+<div class="container my-5">
+  @if (product) {
+    <!-- BREADCRUMB -->
+    <nav aria-label="breadcrumb" class="mb-4">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/" class="text-decoration-none">Trang chủ</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-5">
+      <!-- CỘT TRÁI: ẢNH CHÍNH & THUMBNAILS -->
+      <div class="col-md-6">
+        <div class="border rounded-3 p-3 bg-white text-center shadow-sm">
+          <img
+            [src]="mainImage"
+            [alt]="product.name"
+            class="img-fluid rounded"
+            style="max-height: 420px; object-fit: contain;"
+          >
+        </div>
+        @if (product.images && product.images.length > 1) {
+          <div class="d-flex gap-2 mt-3 overflow-auto">
+            @for (img of product.images; track img) {
+              <img
+                [src]="img"
+                class="border rounded p-1"
+                style="width: 70px; height: 70px; object-fit: contain; cursor: pointer;"
+                (click)="selectImage(img)"
+              >
+            }
+          </div>
+        }
+      </div>
+
+      <!-- CỘT PHẢI: THÔNG TIN & ĐẶT MUA -->
+      <div class="col-md-6">
+        <span class="badge bg-primary mb-2">{{ product.category || 'Balo' }}</span>
+        <h2 class="fw-bold mb-2">{{ product.name }}</h2>
+
+        <p class="text-muted mb-3">
+          Thương hiệu: <span class="fw-semibold text-dark">{{ product.brand?.name || 'Chính hãng' }}</span>
+          | Tình trạng:
+          @if (product.stock > 0) {
+            <span class="text-success fw-bold">Còn hàng ({{ product.stock }})</span>
+          } @else {
+            <span class="text-danger fw-bold">Hết hàng</span>
+          }
+        </p>
+
+        <!-- ĐƠN GIÁ VÀ TỔNG TIỀN TẠM TÍNH -->
+        <div class="p-3 bg-light rounded-3 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="text-muted">Đơn giá:</span>
+            <span class="fw-semibold text-secondary">{{ product.price | number }} đ</span>
+          </div>
+          <hr class="my-2">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold text-dark">Tổng tiền tạm tính:</span>
+            <span class="fs-2 fw-bold text-danger">{{ (product.price * quantity) | number }} đ</span>
+          </div>
+        </div>
+
+        <!-- THÔNG SỐ SẢN PHẨM -->
+        <div class="mb-4">
+          <h6 class="fw-bold text-uppercase text-secondary">Thông số sản phẩm:</h6>
+          <ul class="list-unstyled mb-0">
+            <li class="py-1"><strong>Màu sắc:</strong> {{ product.color || 'Đang cập nhật' }}</li>
+            <li class="py-1"><strong>Chất liệu:</strong> {{ product.material || 'Vải cao cấp chống nước' }}</li>
+            @if (product.capacityL) {
+              <li class="py-1"><strong>Dung tích:</strong> {{ product.capacityL }} Lít</li>
+            }
+          </ul>
+        </div>
+
+        <!-- CHỌN SỐ LƯỢNG -->
+        <div class="mb-4">
+          <label class="form-label fw-bold">Số lượng:</label>
+          <div class="d-flex align-items-center gap-3">
+            <div class="input-group" style="width: 140px;">
+              <button class="btn btn-outline-secondary" type="button" (click)="decreaseQty()">-</button>
+              <input
+                type="number"
+                class="form-control text-center"
+                [(ngModel)]="quantity"
+                (ngModelChange)="onQtyInput()"
+                min="1"
+                [max]="product.stock || 99"
+              >
+              <button class="btn btn-outline-secondary" type="button" (click)="increaseQty()">+</button>
+            </div>
+            <span class="text-muted small">(Còn {{ product.stock || 0 }} sản phẩm)</span>
+          </div>
+        </div>
+
+        <!-- NÚT BẤM -->
+        <div class="d-flex gap-3">
+          <button type="button" class="btn btn-outline-primary btn-lg flex-grow-1" (click)="addToCart()">
+            <i class="fas fa-cart-plus me-2"></i> Thêm Vào Giỏ
+          </button>
+          <button type="button" class="btn btn-danger btn-lg flex-grow-1" (click)="addToCart()">
+            <i class="fas fa-bolt me-2"></i> Mua Ngay
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÔ TẢ CHI TIẾT -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-bottom">
+            <h5 class="fw-bold mb-0 text-primary">Mô Tả Sản Phẩm</h5>
+          </div>
+          <div class="card-body p-4">
+            <p style="white-space: pre-line; line-height: 1.8;">
+              {{ product.description || 'Chưa có mô tả chi tiết cho sản phẩm này.' }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SẢN PHẨM CÙNG DANH MỤC -->
+    @if (relatedProducts.length > 0) {
+      <div class="mt-5">
+        <h4 class="fw-bold mb-4 border-start border-primary border-4 ps-2">Sản Phẩm Cùng Danh Mục</h4>
+        <div class="row g-3">
+          @for (rel of relatedProducts; track rel._id) {
+            <div class="col-6 col-md-3">
+              <div class="card h-100 shadow-sm border-0">
+                <img
+                  [src]="rel.images?.length ? rel.images[0] : '/img/balo.jpg'"
+                  class="card-img-top p-2"
+                  style="height: 160px; object-fit: contain;"
+                  [alt]="rel.name"
+                >
+                <div class="card-body d-flex flex-column">
+                  <h6 class="card-title text-truncate fw-semibold">{{ rel.name }}</h6>
+                  <div class="text-danger fw-bold mt-auto">{{ rel.price | number }} đ</div>
+                  <a [routerLink]="['/product', rel._id]" class="btn btn-outline-secondary btn-sm mt-2">Xem chi tiết</a>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  } @else {
+    <p class="text-center text-muted my-5">Đang tải thông tin sản phẩm...</p>
+  }
+</div>

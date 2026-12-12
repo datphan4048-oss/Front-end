@@ -1,0 +1,72 @@
+[{
+  "_id": {
+    "$oid": "6abd33683678efab477aed88"
+  },
+  "name": "Nike",
+  "country": "Mỹ",
+  "logoUrl": "/images/brands/nike.png",
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-09-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6abd33683678efab477aed89"
+  },
+  "name": "Adidas",
+  "country": "Đức",
+  "logoUrl": "/images/brands/adidas.png",
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-09-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6abd33683678efab477aed8a"
+  },
+  "name": "The North Face",
+  "country": "Mỹ",
+  "logoUrl": "/images/brands/the-north-face.png",
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-09-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6abd33683678efab477aed8b"
+  },
+  "name": "Samsonite",
+  "country": "Bỉ",
+  "logoUrl": "/images/brands/samsonite.png",
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-09-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6abd33683678efab477aed8c"
+  },
+  "name": "Herschel",
+  "country": "Canada",
+  "logoUrl": "/images/brands/herschel.png",
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-09-30T00:00:00.000Z"
+  }
+},
+{
+  "_id": {
+    "$oid": "6abd33683678efab477aed8d"
+  },
+  "name": "Simple Carry",
+  "country": "Việt Nam",
+  "logoUrl": "/images/brands/simple-carry.png",
+  "isActive": true,
+  "createdAt": {
+    "$date": "2026-09-30T00:00:00.000Z"
+  }
+}]

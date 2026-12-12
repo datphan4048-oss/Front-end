@@ -1,0 +1,71 @@
+.top-promo-bar {
+  background: linear-gradient(90deg, var(--brand-dark) 0%, #1e293b 100%);
+  font-size: 0.8125rem;
+}
+
+.hover-underline:hover {
+  text-decoration: underline !important;
+}
+
+.main-header {
+  z-index: 1030;
+  transition: box-shadow 0.2s ease;
+}
+
+.text-teal {
+  color: var(--brand-primary) !important;
+}
+
+.btn-teal {
+  background-color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  &:hover {
+    background-color: var(--brand-primary-hover);
+    border-color: var(--brand-primary-hover);
+  }
+}
+
+.btn-outline-teal {
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
+  &:hover {
+    background-color: var(--brand-primary);
+    color: #fff;
+  }
+}
+
+.nav-pill-hover {
+  color: var(--brand-dark);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  &:hover {
+    background-color: var(--brand-primary-light);
+    color: var(--brand-primary-hover);
+  }
+}
+
+.search-box {
+  width: 100%;
+  @media (min-width: 992px) {
+    width: 280px;
+  }
+  @media (min-width: 1200px) {
+    width: 320px;
+  }
+}
+
+.floating-support-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0084ff 0%, #00c6ff 100%);
+  z-index: 1040;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 24px rgba(0, 132, 255, 0.35) !important;
+  }
+}

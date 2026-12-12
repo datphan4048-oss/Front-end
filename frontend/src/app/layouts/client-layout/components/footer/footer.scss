@@ -1,0 +1,27 @@
+.site-footer {
+  background-color: var(--brand-dark);
+}
+
+.text-teal {
+  color: var(--brand-primary) !important;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: var(--brand-primary);
+    transform: translateY(-2px);
+  }
+}
+
+.footer-links a {
+  transition: color 0.2s ease, padding-left 0.2s ease;
+  &:hover {
+    color: #fff !important;
+    padding-left: 4px;
+  }
+}
