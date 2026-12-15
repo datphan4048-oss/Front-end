@@ -8,6 +8,7 @@ import { ForgotPassword } from './features/auth/forgot-password/forgot-password'
 import { Profile } from './features/client/profile/profile';
 import { authGuard } from './core/middleware/auth.middleware';
 
+
 export const routes: Routes = [
   {
     path: '',
@@ -18,7 +19,8 @@ export const routes: Routes = [
       { path: 'login', component: Login },
       { path: 'register', component: Register },
       { path: 'forgot-password', component: ForgotPassword },
-      { path: 'profile', component: Profile, canActivate: [authGuard] }
-    ]
-  }
+      { path: 'profile', component: Profile, canActivate: [authGuard] },
+      { path: 'cart',loadComponent: () => import('./features/client/cart/cart').then((m) => m.CartComponent)},
+    ],
+  },
 ];

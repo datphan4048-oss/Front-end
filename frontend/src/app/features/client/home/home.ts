@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ProductService } from '../../../core/services/product.service';
 import { Product } from '../../../core/models/product.model';
-
+import { CartService } from '../../../core/services/cart.service';
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -15,6 +15,7 @@ import { Product } from '../../../core/models/product.model';
 export class Home implements OnInit {
   private productService = inject(ProductService);
   private cdr = inject(ChangeDetectorRef);
+private cartService = inject(CartService);
 
   allProducts: Product[] = [];
   filteredProducts: Product[] = [];
@@ -58,4 +59,8 @@ export class Home implements OnInit {
     this.currentPage = page;
     this.updatePagination();
   }
+  addToCart(product: Product): void {
+  this.cartService.addToCart(product, 1);
+  alert(`Đã thêm "${product.name}" vào giỏ hàng!`);
+}
 }

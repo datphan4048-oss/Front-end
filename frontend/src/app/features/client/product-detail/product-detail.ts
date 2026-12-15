@@ -1,10 +1,10 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute,Router, RouterLink } from '@angular/router';
 import { ProductService } from '../../../core/services/product.service';
 import { Product } from '../../../core/models/product.model';
-
+import { CartService } from '../../../core/services/cart.service';
 @Component({
   selector: 'app-product-detail',
   standalone: true,
@@ -16,6 +16,8 @@ export class ProductDetail implements OnInit {
   private route = inject(ActivatedRoute);
   private productService = inject(ProductService);
   private cdr = inject(ChangeDetectorRef);
+  private cartService = inject(CartService);
+  private router = inject(Router);
 
   product?: Product;
   relatedProducts: Product[] = [];
@@ -63,7 +65,13 @@ export class ProductDetail implements OnInit {
     }
   }
 
-  addToCart(): void {
-    alert(`Đã chọn ${this.quantity} "${this.product?.name}" (sẽ nối CartService ở Bước 4)`);
+  addToCart(goToCart: boolean = false): void {
+  if (!this.product) return;
+  this.cartService.addToCart(this.product, this.quantity);
+  if (goToCart) {
+    this.router.navigate(['/cart']);
+  } else {
+    alert(`Đã thêm ${this.quantity} "${this.product.name}" vào giỏ hàng!`);
   }
+}
 }
