@@ -1,0 +1,71 @@
+<div class="container my-5">
+  @if (order) {
+    <div class="row g-4 align-items-start">
+      <!-- BÊN TRÁI: Thông tin đơn hàng & sản phẩm -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="fw-bold mb-0">Thông tin đơn hàng #{{ order.id }}</h4>
+            <span class="badge bg-warning text-dark rounded-pill px-3 py-2">Chờ thanh toán</span>
+          </div>
+
+          <div class="bg-light rounded-3 p-3 mb-4 small">
+            <div class="mb-1"><strong>Người nhận:</strong> {{ order.customerName }} - {{ order.phone }}</div>
+            <div><strong>Địa chỉ:</strong> {{ order.address }}</div>
+          </div>
+
+          <h6 class="fw-bold mb-3">Sản phẩm đã đặt</h6>
+          <div class="d-flex flex-column gap-3 mb-3">
+            @for (item of order.items; track item.productId) {
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                <div class="d-flex align-items-center gap-3">
+                  <img [src]="item.image" [alt]="item.name" class="rounded" style="width: 56px; height: 56px; object-fit: cover;">
+                  <div>
+                    <div class="fw-semibold">{{ item.name }}</div>
+                    <small class="text-muted">Đơn giá: {{ item.price | number }} đ × {{ item.quantity }}</small>
+                  </div>
+                </div>
+                <span class="fw-bold text-primary">{{ (item.price * item.quantity) | number }} đ</span>
+              </div>
+            }
+          </div>
+
+          <div class="d-flex justify-content-between fw-bold fs-5 pt-2">
+            <span>Tổng cần thanh toán:</span>
+            <span class="text-danger">{{ order.totalPrice | number }} đ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BÊN PHẢI: Mã QR thanh toán -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+          <h5 class="fw-bold mb-2">Quét mã VietQR để thanh toán</h5>
+          <p class="text-muted small mb-3">Mở ứng dụng ngân hàng và quét mã bên dưới</p>
+
+          <img [src]="vietQrUrl" alt="Mã VietQR" class="img-fluid rounded-3 mx-auto mb-3 border" style="max-width: 280px;">
+
+          <div class="bg-light rounded-3 p-3 text-start small mb-4">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted">Số tiền:</span>
+              <strong class="text-danger">{{ order.totalPrice | number }} đ</strong>
+            </div>
+            <div class="d-flex justify-content-between">
+              <span class="text-muted">Nội dung CK:</span>
+              <strong>{{ order.id }}</strong>
+            </div>
+          </div>
+
+          <a routerLink="/" class="btn btn-dark w-100 rounded-pill py-2 fw-semibold">
+            Đã chuyển khoản / Về trang chủ
+          </a>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+      <h5 class="fw-bold">Không tìm thấy đơn hàng</h5>
+      <a routerLink="/" class="btn btn-primary rounded-pill px-4 mt-2">Về trang chủ</a>
+    </div>
+  }
+</div>

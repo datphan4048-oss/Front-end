@@ -1,0 +1,78 @@
+<div class="container my-5">
+  <h2 class="fw-bold mb-4">Thanh toán đơn hàng</h2>
+
+  @if (cartItems.length === 0) {
+    <div class="text-center py-5 bg-white rounded-4 shadow-sm">
+      <p class="text-muted mb-3">Giỏ hàng của bạn đang trống.</p>
+      <a routerLink="/" class="btn btn-primary rounded-pill px-4">Quay lại mua sắm</a>
+    </div>
+  } @else {
+    <div class="row g-4">
+      <!-- Form thông tin giao hàng -->
+      <div class="col-lg-7">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h5 class="fw-bold mb-3">Thông tin nhận hàng</h5>
+          <div class="mb-3">
+            <label class="form-label fw-medium">Họ và tên *</label>
+            <input type="text" class="form-control" [(ngModel)]="customerName" placeholder="Nguyễn Văn A">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-medium">Số điện thoại *</label>
+            <input type="tel" class="form-control" [(ngModel)]="phone" placeholder="09xxxxxxxx">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-medium">Địa chỉ giao hàng *</label>
+            <input type="text" class="form-control" [(ngModel)]="address" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành">
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-medium">Ghi chú</label>
+            <textarea class="form-control" rows="2" [(ngModel)]="note" placeholder="Ghi chú cho shipper..."></textarea>
+          </div>
+
+          <h5 class="fw-bold mb-3">Phương thức thanh toán</h5>
+          <div class="d-flex flex-column gap-2">
+            <label class="border rounded-3 p-3 d-flex align-items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="COD" [(ngModel)]="paymentMethod">
+              <span class="fw-medium">Thanh toán khi nhận hàng (COD)</span>
+            </label>
+            <label class="border rounded-3 p-3 d-flex align-items-center gap-2 cursor-pointer">
+              <input type="radio" name="payment" value="VIETQR" [(ngModel)]="paymentMethod">
+              <span class="fw-medium">Chuyển khoản nhanh qua mã VietQR</span>
+            </label>
+          </div>
+
+       
+        </div>
+      </div>
+
+      <!-- Tóm tắt đơn hàng -->
+      <div class="col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+          <h5 class="fw-bold mb-3">Đơn hàng ({{ cartItems.length }} sản phẩm)</h5>
+          <div class="d-flex flex-column gap-3 mb-3">
+            @for (item of cartItems; track item.productId) {
+              <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center gap-2">
+                  <img [src]="item.image" [alt]="item.name" class="rounded" style="width: 48px; height: 48px; object-fit: cover;">
+                  <div>
+                    <div class="fw-medium small">{{ item.name }}</div>
+                    <small class="text-muted">SL: {{ item.quantity }}</small>
+                  </div>
+                </div>
+                <span class="fw-semibold small">{{ (item.price * item.quantity) | number }} đ</span>
+              </div>
+            }
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+            <span>Tổng cộng:</span>
+            <span class="text-danger">{{ totalPrice | number }} đ</span>
+          </div>
+          <button type="button" class="btn btn-dark w-100 py-2 rounded-pill fw-semibold" (click)="placeOrder()">
+            Xác nhận đặt hàng
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,64 @@
+<div class="orders-page">
+  <h1 class="page-title">Đơn hàng của tôi</h1>
+
+  <!-- Tabs lọc trạng thái -->
+  <div class="status-tabs">
+    @for (tab of statusTabs; track tab.value) {
+      <button
+        type="button"
+        class="tab-btn"
+        [class.active]="selectedStatus === tab.value"
+        (click)="selectStatus(tab.value)">
+        {{ tab.label }}
+      </button>
+    }
+  </div>
+
+  <!-- Danh sách đơn hàng -->
+  @for (order of filteredOrders; track order.id) {
+    <div class="order-card">
+      <div class="order-header">
+        <div>
+          <span class="order-id">Mã đơn: #{{ order.id }}</span>
+          <span class="order-date">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+        </div>
+        <span class="order-status" [ngClass]="'status-' + order.status">
+          {{ getStatusLabel(order.status) }}
+        </span>
+      </div>
+
+      <div class="order-items">
+        @for (item of order.items; track item.productId) {
+          <div class="order-item">
+            <img [src]="item.image" [alt]="item.name" class="item-img" />
+            <div class="item-info">
+              <div class="item-name">{{ item.name }}</div>
+              <div class="item-qty">Số lượng: {{ item.quantity }}</div>
+            </div>
+            <div class="item-price">{{ item.price * item.quantity | number }}₫</div>
+          </div>
+        }
+      </div>
+
+      <div class="order-footer">
+        <div class="order-meta">
+          <span>Thanh toán: <strong>{{ order.paymentMethod }}</strong></span>
+          <span class="order-total">
+            Tổng tiền: <strong>{{ order.totalPrice | number }}₫</strong>
+          </span>
+        </div>
+
+        @if (order.status === 'pending') {
+          <button type="button" class="btn-cancel" (click)="cancelOrder(order.id)">
+            Hủy đơn
+          </button>
+        }
+      </div>
+    </div>
+  } @empty {
+    <div class="empty-orders">
+      <p>Bạn chưa có đơn hàng nào.</p>
+      <a routerLink="/" class="btn-shop">Tiếp tục mua sắm</a>
+    </div>
+  }
+</div>

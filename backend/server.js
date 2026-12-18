@@ -224,7 +224,101 @@ app.put('/api/users/profile/:id', async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
+const verifyToken = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  const token = authHeader && authHeader.split(' ')[1];
+  if (!token) return res.status(401).json({ message: 'Chưa đăng nhập' });
 
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+    req.userId = decoded.id || decoded._id || decoded.userId;
+    next();
+  } catch (err) {
+    return res.status(403).json({ message: 'Token không hợp lệ' });
+  }
+};
+const cartSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+  items: [
+    {
+      productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
+      quantity: { type: Number, default: 1, min: 1 }
+    }
+  ]
+}, { timestamps: true });
+
+const Cart = mongoose.model('Cart', cartSchema);
+// 1. Lấy giỏ hàng của user đang đăng nhập
+app.get('/api/cart', verifyToken, async (req, res) => {
+  try {
+    const cart = await Cart.findOne({ userId: req.userId }).populate('items.productId');
+    res.json(cart ? cart.items : []);
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi lấy giỏ hàng', error: err.message });
+  }
+});
+
+// 2. Thêm sản phẩm vào giỏ
+app.post('/api/cart/add', verifyToken, async (req, res) => {
+  try {
+    const { productId, quantity = 1 } = req.body;
+    let cart = await Cart.findOne({ userId: req.userId });
+
+    if (!cart) {
+      cart = new Cart({ userId: req.userId, items: [{ productId, quantity }] });
+    } else {
+      const idx = cart.items.findIndex(i => i.productId.toString() === productId);
+      if (idx > -1) {
+        cart.items[idx].quantity += quantity;
+      } else {
+        cart.items.push({ productId, quantity });
+      }
+    }
+
+    await cart.save();
+    await cart.populate('items.productId');
+    res.json(cart.items);
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi thêm giỏ hàng', error: err.message });
+  }
+});
+
+// 3. Cập nhật số lượng (+ / -)
+app.put('/api/cart/update', verifyToken, async (req, res) => {
+  try {
+    const { productId, quantity } = req.body;
+    const cart = await Cart.findOne({ userId: req.userId });
+    if (!cart) return res.json([]);
+
+    if (quantity <= 0) {
+      cart.items = cart.items.filter(i => i.productId.toString() !== productId);
+    } else {
+      const item = cart.items.find(i => i.productId.toString() === productId);
+      if (item) item.quantity = quantity;
+    }
+
+    await cart.save();
+    await cart.populate('items.productId');
+    res.json(cart.items);
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi cập nhật giỏ hàng', error: err.message });
+  }
+});
+
+// 4. Xóa 1 sản phẩm khỏi giỏ
+app.delete('/api/cart/remove/:productId', verifyToken, async (req, res) => {
+  try {
+    const cart = await Cart.findOne({ userId: req.userId });
+    if (!cart) return res.json([]);
+
+    cart.items = cart.items.filter(i => i.productId.toString() !== req.params.productId);
+    await cart.save();
+    await cart.populate('items.productId');
+    res.json(cart.items);
+  } catch (err) {
+    res.status(500).json({ message: 'Lỗi xóa sản phẩm', error: err.message });
+  }
+});
 // Khởi động server
 app.listen(PORT, () => {
   console.log(`Server đang chạy tại http://localhost:${PORT}`);

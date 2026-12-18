@@ -8,7 +8,6 @@ import { ForgotPassword } from './features/auth/forgot-password/forgot-password'
 import { Profile } from './features/client/profile/profile';
 import { authGuard } from './core/middleware/auth.middleware';
 
-
 export const routes: Routes = [
   {
     path: '',
@@ -20,7 +19,23 @@ export const routes: Routes = [
       { path: 'register', component: Register },
       { path: 'forgot-password', component: ForgotPassword },
       { path: 'profile', component: Profile, canActivate: [authGuard] },
-      { path: 'cart',loadComponent: () => import('./features/client/cart/cart').then((m) => m.CartComponent)},
+      {
+        path: 'cart',
+        loadComponent: () => import('./features/client/cart/cart').then((m) => m.CartComponent),
+      },
+      {
+        path: 'checkout',
+        loadComponent: () =>
+          import('./features/client/checkout/checkout').then((m) => m.CheckoutComponent),
+      },
+      {
+        path: 'payment-qr/:id',
+        loadComponent: () =>
+          import('./features/client/payment-qr/payment-qr').then((m) => m.PaymentQrComponent),
+      },
+      {
+        path: 'orders',loadComponent: () =>import('./features/client/orders/orders').then((m) => m.OrdersComponent),canActivate: [authGuard],
+      },
     ],
   },
 ];

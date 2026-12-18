@@ -1,80 +1,81 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 import { CartItem } from '../models/cart.model';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CartService {
-  private readonly STORAGE_KEY = 'balo_shop_cart';
-  private cartItemsSubject = new BehaviorSubject<CartItem[]>(this.loadFromStorage());
-  
+  private http = inject(HttpClient);
+  private authService = inject(AuthService);
+  private readonly API_URL = 'http://localhost:3000/api/cart';
+
+  private cartItemsSubject = new BehaviorSubject<CartItem[]>([]);
   cartItems$ = this.cartItemsSubject.asObservable();
 
-  private loadFromStorage(): CartItem[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+  constructor() {
+    // Tự động load giỏ hàng từ Backend khi đăng nhập, và xóa khi đăng xuất
+    this.authService.currentUser$.subscribe(user => {
+      if (user) {
+        this.loadCart();
+      } else {
+        this.cartItemsSubject.next([]);
+      }
+    });
   }
 
-  private saveToStorage(items: CartItem[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
-    this.cartItemsSubject.next(items);
+  // Chuyển dữ liệu populate từ Backend về đúng kiểu CartItem của Frontend
+  private mapBackendItems(rawItems: any[]): CartItem[] {
+    return (rawItems || [])
+      .filter(i => i.productId)
+      .map(i => ({
+        productId: i.productId._id,
+        name: i.productId.name,
+        price: i.productId.price,
+        image: i.productId.image || (i.productId.images && i.productId.images[0]) || 'img/balo.jpg',
+        quantity: i.quantity
+      }));
   }
 
-  getItems(): CartItem[] {
-    return this.cartItemsSubject.getValue();
+  loadCart(): void {
+    this.http.get<any[]>(this.API_URL).subscribe({
+      next: (items) => this.cartItemsSubject.next(this.mapBackendItems(items)),
+      error: (err) => console.error('Lỗi tải giỏ hàng:', err)
+    });
   }
 
-  // Thêm sản phẩm vào giỏ
   addToCart(product: any, quantity: number = 1): void {
-    const items = [...this.getItems()];
     const productId = product._id?.$oid || product._id || product.id;
-    const existingIndex = items.findIndex(item => item.productId === productId);
-
-    if (existingIndex > -1) {
-      items[existingIndex].quantity += quantity;
-    } else {
-      items.push({
-        productId: productId,
-        name: product.name,
-        price: product.price,
-        image: product.image || (product.images && product.images[0]) || 'img/balo.jpg',
-        quantity: quantity
-      });
-    }
-    this.saveToStorage(items);
+    this.http.post<any[]>(`${this.API_URL}/add`, { productId, quantity }).subscribe({
+      next: (items) => this.cartItemsSubject.next(this.mapBackendItems(items)),
+      error: (err) => console.error('Lỗi thêm giỏ hàng:', err)
+    });
   }
 
-  // Cập nhật số lượng (+ hoặc -)
   updateQuantity(productId: string, quantity: number): void {
-    if (quantity <= 0) {
-      this.removeItem(productId);
-      return;
-    }
-    const items = this.getItems().map(item =>
-      item.productId === productId ? { ...item, quantity } : item
-    );
-    this.saveToStorage(items);
+    this.http.put<any[]>(`${this.API_URL}/update`, { productId, quantity }).subscribe({
+      next: (items) => this.cartItemsSubject.next(this.mapBackendItems(items)),
+      error: (err) => console.error('Lỗi cập nhật giỏ hàng:', err)
+    });
   }
 
-  // Xóa 1 sản phẩm
   removeItem(productId: string): void {
-    const items = this.getItems().filter(item => item.productId !== productId);
-    this.saveToStorage(items);
+    this.http.delete<any[]>(`${this.API_URL}/remove/${productId}`).subscribe({
+      next: (items) => this.cartItemsSubject.next(this.mapBackendItems(items)),
+      error: (err) => console.error('Lỗi xóa sản phẩm:', err)
+    });
   }
 
-  // Xóa toàn bộ giỏ (dùng sau khi đặt hàng thành công)
-  clearCart(): void {
-    this.saveToStorage([]);
-  }
-
-  // Tổng số lượng sản phẩm (để hiển thị lên badge ở Header)
   getTotalQuantity(): number {
-    return this.getItems().reduce((sum, item) => sum + item.quantity, 0);
+    return this.cartItemsSubject.getValue().reduce((sum, item) => sum + item.quantity, 0);
   }
 
-  // Tổng tiền
   getTotalPrice(): number {
-    return this.getItems().reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    return this.cartItemsSubject.getValue().reduce((sum, item) => sum + (item.price * item.quantity), 0);
   }
+  clearCart(): void {
+  this.cartItemsSubject.next([]);
+}
 }
