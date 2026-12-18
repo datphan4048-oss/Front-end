@@ -60,23 +60,29 @@ export class CheckoutComponent implements OnInit {
     }
 
     const user = this.authService.getCurrentUser();
-    const order = this.orderService.createOrder({
-    userId: user?._id || 'guest',
-      customerName: this.customerName,
-      phone: this.phone,
-      address: this.address,
-      note: this.note,
-      paymentMethod: this.paymentMethod,
-      items: this.cartItems,
-      totalPrice: this.totalPrice
-    });
-
+   this.orderService.createOrder({
+  customerName: this.customerName,
+  phone: this.phone,
+  address: this.address,
+  note: this.note,
+  paymentMethod: this.paymentMethod,
+  items: this.cartItems,
+  totalPrice: this.totalPrice
+}).subscribe({
+  next: (order) => {
+    const orderId = order._id || order.id;
     this.cartService.clearCart();
-if (this.paymentMethod === 'VIETQR') {
-  this.router.navigate(['/payment-qr', order.id]);
-} else {
-  alert(`Đặt hàng thành công! Mã đơn của bạn: ${order.id}`);
-  this.router.navigate(['/']);
-}
+    if (this.paymentMethod === 'VIETQR') {
+      this.router.navigate(['/payment-qr', orderId]);
+    } else {
+      alert(`Đặt hàng thành công! Mã đơn của bạn: ${orderId}`);
+      this.router.navigate(['/']);
+    }
+  },
+  error: (err) => {
+    console.error('Lỗi đặt hàng:', err);
+    alert(err?.error?.message || 'Đặt hàng thất bại, vui lòng thử lại!');
+  }
+});
   }
 }

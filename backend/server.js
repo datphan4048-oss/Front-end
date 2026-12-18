@@ -5,7 +5,7 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const crypto = require('crypto');
-
+const { verifyToken, verifyRole } = require('./middlewares/auth.middleware');
 const app = express();
 const PORT = 3000;
 const JWT_SECRET = 'khoa_bi_mat_du_an_balo_2005';
@@ -224,19 +224,7 @@ app.put('/api/users/profile/:id', async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 });
-const verifyToken = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  const token = authHeader && authHeader.split(' ')[1];
-  if (!token) return res.status(401).json({ message: 'Chưa đăng nhập' });
 
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET);
-    req.userId = decoded.id || decoded._id || decoded.userId;
-    next();
-  } catch (err) {
-    return res.status(403).json({ message: 'Token không hợp lệ' });
-  }
-};
 const cartSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
   items: [
@@ -246,10 +234,12 @@ const cartSchema = new mongoose.Schema({
     }
   ]
 }, { timestamps: true });
+const orderRoutes = require('./routes/order.routes');
+app.use('/api/orders', verifyToken, orderRoutes);
 
 const Cart = mongoose.model('Cart', cartSchema);
 // 1. Lấy giỏ hàng của user đang đăng nhập
-app.get('/api/cart', verifyToken, async (req, res) => {
+app.get('/api/cart', async (req, res) => {
   try {
     const cart = await Cart.findOne({ userId: req.userId }).populate('items.productId');
     res.json(cart ? cart.items : []);
@@ -259,7 +249,7 @@ app.get('/api/cart', verifyToken, async (req, res) => {
 });
 
 // 2. Thêm sản phẩm vào giỏ
-app.post('/api/cart/add', verifyToken, async (req, res) => {
+app.post('/api/cart/add',  async (req, res) => {
   try {
     const { productId, quantity = 1 } = req.body;
     let cart = await Cart.findOne({ userId: req.userId });
@@ -284,7 +274,7 @@ app.post('/api/cart/add', verifyToken, async (req, res) => {
 });
 
 // 3. Cập nhật số lượng (+ / -)
-app.put('/api/cart/update', verifyToken, async (req, res) => {
+app.put('/api/cart/update',  async (req, res) => {
   try {
     const { productId, quantity } = req.body;
     const cart = await Cart.findOne({ userId: req.userId });
@@ -306,7 +296,7 @@ app.put('/api/cart/update', verifyToken, async (req, res) => {
 });
 
 // 4. Xóa 1 sản phẩm khỏi giỏ
-app.delete('/api/cart/remove/:productId', verifyToken, async (req, res) => {
+app.delete('/api/cart/remove/:productId',  async (req, res) => {
   try {
     const cart = await Cart.findOne({ userId: req.userId });
     if (!cart) return res.json([]);
@@ -319,6 +309,7 @@ app.delete('/api/cart/remove/:productId', verifyToken, async (req, res) => {
     res.status(500).json({ message: 'Lỗi xóa sản phẩm', error: err.message });
   }
 });
+
 // Khởi động server
 app.listen(PORT, () => {
   console.log(`Server đang chạy tại http://localhost:${PORT}`);

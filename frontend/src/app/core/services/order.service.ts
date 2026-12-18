@@ -1,45 +1,28 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { Order } from '../models/order.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrderService {
-  private readonly STORAGE_KEY = 'balo_shop_orders';
+  private http = inject(HttpClient);
+  private readonly API_URL = 'http://localhost:3000/api/orders';
 
-  private loadOrders(): Order[] {
-    const data = localStorage.getItem(this.STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
+  createOrder(orderData: Omit<Order, '_id' | 'id' | 'userId' | 'status' | 'createdAt'>): Observable<Order> {
+    return this.http.post<Order>(this.API_URL, orderData);
   }
 
-  private saveOrders(orders: Order[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(orders));
+  getMyOrders(): Observable<Order[]> {
+    return this.http.get<Order[]>(`${this.API_URL}/my`);
   }
 
-  createOrder(orderData: Omit<Order, 'id' | 'status' | 'createdAt'>): Order {
-    const orders = this.loadOrders();
-    const newOrder: Order = {
-      ...orderData,
-      id: 'ORD' + Date.now().toString().slice(-6),
-      status: 'pending',
-      createdAt: new Date().toISOString()
-    };
-    orders.unshift(newOrder);
-    this.saveOrders(orders);
-    return newOrder;
+  getOrderById(orderId: string): Observable<Order> {
+    return this.http.get<Order>(`${this.API_URL}/${orderId}`);
   }
 
-  getOrdersByUser(userId: string): Order[] {
-    return this.loadOrders().filter(o => o.userId === userId);
+  cancelOrder(orderId: string): Observable<Order> {
+    return this.http.patch<Order>(`${this.API_URL}/${orderId}/cancel`, {});
   }
-
-  cancelOrder(orderId: string): void {
-    const orders = this.loadOrders().map(o =>
-      o.id === orderId && o.status === 'pending' ? { ...o, status: 'cancelled' as const } : o
-    );
-    this.saveOrders(orders);
-  }
-  getOrderById(orderId: string): Order | undefined {
-  return this.loadOrders().find(o => o.id === orderId);
-}
 }

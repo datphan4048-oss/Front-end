@@ -10,7 +10,8 @@ export type PaymentMethod = 'COD' | 'VIETQR';
 export type OrderStatus = 'pending' | 'confirmed' | 'shipping' | 'completed' | 'cancelled';
 
 export interface Order {
-  id: string;
+  _id?: string;
+  id?: string;
   userId: string;
   customerName: string;
   phone: string;
