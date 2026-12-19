@@ -49,7 +49,7 @@
         </div>
 
         @if (order.status === 'pending') {
-          <button type="button" class="btn-cancel" (click)="cancelOrder(order.id)">
+          <button type="button" class="btn-cancel" (click)="cancelOrder(order._id || order.id)">
             Hủy đơn
           </button>
         }

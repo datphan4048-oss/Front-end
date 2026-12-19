@@ -56,16 +56,15 @@ export class OrdersComponent implements OnInit {
     this.selectedStatus = status;
   }
 
-  cancelOrder(orderId: string): void {
+  cancelOrder(orderId?: string): void {
+  if (!orderId) return;
   if (!confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) {
-    return;
-  }
     this.orderService.cancelOrder(orderId).subscribe({
     next: () => this.loadOrders(),
     error: (err) => alert(err?.error?.message || 'Không thể hủy đơn hàng')
   });
 }
-
+  }
   getStatusLabel(status: OrderStatus): string {
     const labels: Record<OrderStatus, string> = {
       pending: 'Chờ xác nhận',

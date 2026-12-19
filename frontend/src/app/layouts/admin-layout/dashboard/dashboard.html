@@ -1,0 +1,222 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="mb-0 fw-bold">Tổng quan hệ thống</h3>
+    <small class="text-muted">Số liệu thống kê trực tiếp từ cơ sở dữ liệu</small>
+  </div>
+  <button class="btn btn-primary btn-sm" (click)="loadDashboard()" [disabled]="loading">
+    <i class="fa-solid fa-rotate me-1"></i> Làm mới
+  </button>
+</div>
+
+@if (loading) {
+  <div class="alert alert-info">Đang tải dữ liệu thống kê...</div>
+} @else if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+} @else {
+  <!-- Hàng 1: 4 Cards KPI -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Tổng doanh thu</div>
+          <div class="fs-4 fw-bold text-danger my-1">{{ stats.totalRevenue | number:'1.0-0' }} đ</div>
+          <div class="small text-muted">
+            Hôm nay: <strong class="text-dark">{{ stats.todayRevenue | number:'1.0-0' }} đ</strong>
+          </div>
+          <div class="small text-muted">
+            Tháng này: <strong class="text-dark">{{ stats.monthRevenue | number:'1.0-0' }} đ</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Tổng đơn hàng</div>
+          <div class="fs-3 fw-bold text-warning my-1">{{ stats.totalOrders }}</div>
+          <div class="small text-muted">
+            Đang chờ duyệt: <span class="badge bg-warning text-dark">{{ stats.pendingOrders }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Tổng sản phẩm</div>
+          <div class="fs-3 fw-bold text-primary my-1">{{ stats.totalProducts }}</div>
+          <div class="small text-muted">
+            Sắp hết hàng (&le; 5): <span class="badge bg-danger">{{ stats.lowStockCount }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="text-muted small">Khách hàng</div>
+          <div class="fs-3 fw-bold text-success my-1">{{ stats.totalUsers }}</div>
+          <div class="small text-muted">Tài khoản người mua</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hàng 2: Biểu đồ 7 ngày + Trạng thái đơn hàng -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white fw-semibold">Doanh thu 7 ngày gần nhất</div>
+        <div class="card-body d-flex align-items-end gap-2" style="height: 230px;">
+          @for (day of revenueLast7Days; track day.date) {
+            <div class="flex-fill d-flex flex-column align-items-center h-100 justify-content-end">
+              <small class="text-muted mb-1" style="font-size: 11px;">
+                {{ day.revenue > 0 ? ((day.revenue / 1000) | number:'1.0-0') + 'k' : '0' }}
+              </small>
+              <div
+                class="w-100 bg-primary rounded-top"
+                [style.height.%]="getBarHeight(day.revenue)"
+                [style.minHeight.px]="day.revenue > 0 ? 6 : 2"
+                [title]="day.date + ': ' + (day.revenue | number:'1.0-0') + ' đ (' + day.orders + ' đơn)'"
+              ></div>
+              <small class="mt-2 fw-medium" style="font-size: 12px;">{{ day.date }}</small>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white fw-semibold">Đơn hàng theo trạng thái</div>
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Chờ xác nhận</span>
+            <span class="badge bg-warning text-dark rounded-pill">{{ ordersByStatus['pending'] || 0 }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Đã xác nhận</span>
+            <span class="badge bg-primary rounded-pill">{{ ordersByStatus['confirmed'] || 0 }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Đang giao</span>
+            <span class="badge bg-info text-dark rounded-pill">{{ ordersByStatus['shipping'] || 0 }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Hoàn thành</span>
+            <span class="badge bg-success rounded-pill">{{ (ordersByStatus['completed'] || 0) + (ordersByStatus['delivered'] || 0) }}</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span>Đã hủy</span>
+            <span class="badge bg-danger rounded-pill">{{ ordersByStatus['cancelled'] || 0 }}</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hàng 3: Top bán chạy + Sắp hết hàng -->
+  <div class="row g-3 mb-4">
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white fw-semibold">Top 5 sản phẩm bán chạy</div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Sản phẩm</th>
+                <th class="text-center">Đã bán</th>
+                <th class="text-end">Doanh thu</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of topProducts; track item._id) {
+                <tr>
+                  <td>{{ item.name }}</td>
+                  <td class="text-center"><span class="badge bg-success">{{ item.totalSold }}</span></td>
+                  <td class="text-end fw-semibold">{{ item.revenue | number:'1.0-0' }} đ</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="text-center text-muted py-3">Chưa có dữ liệu bán hàng.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white fw-semibold text-danger">Sản phẩm sắp hết hàng (&le; 5)</div>
+        <div class="table-responsive">
+          <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Sản phẩm</th>
+                <th class="text-center">Tồn kho</th>
+                <th class="text-end">Giá bán</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (p of lowStockProducts; track p._id) {
+                <tr>
+                  <td>{{ p.name }}</td>
+                  <td class="text-center">
+                    <span class="badge" [class]="p.stock === 0 ? 'bg-danger' : 'bg-warning text-dark'">
+                      {{ p.stock }}
+                    </span>
+                  </td>
+                  <td class="text-end">{{ p.price | number:'1.0-0' }} đ</td>
+                </tr>
+              } @empty {
+                <tr><td colspan="3" class="text-center text-muted py-3">Tất cả sản phẩm đều còn đủ hàng.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hàng 4: 5 Đơn hàng mới nhất -->
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-semibold">5 đơn hàng mới nhất</div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Khách hàng</th>
+            <th>SĐT</th>
+            <th>Thanh toán</th>
+            <th>Tổng tiền</th>
+            <th>Trạng thái</th>
+            <th>Ngày đặt</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of recentOrders; track order._id) {
+            <tr>
+              <td>{{ order.customerName }}</td>
+              <td>{{ order.phone }}</td>
+              <td><span class="badge bg-secondary">{{ order.paymentMethod }}</span></td>
+              <td class="fw-semibold">{{ order.totalPrice | number:'1.0-0' }} đ</td>
+              <td>
+                <span class="badge" [class]="getStatusBadgeClass(order.status)">
+                  {{ getStatusLabel(order.status) }}
+                </span>
+              </td>
+              <td>{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center text-muted py-4">Chưa có đơn hàng nào.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

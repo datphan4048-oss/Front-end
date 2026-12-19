@@ -23,9 +23,12 @@ export class AuthService {
   getCurrentUser(): User | null {
     return this.currentUserSubject.value;
   }
-
   isLoggedIn(): boolean {
     return !!this.getToken() && !!this.getCurrentUser();
+  }
+  hasRole(roles: string[]): boolean {
+    const user = this.getCurrentUser();
+    return !!user && roles.includes(user.role);
   }
 
   setSession(token: string, user: User): void {

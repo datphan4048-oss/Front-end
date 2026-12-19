@@ -6,6 +6,7 @@ const jwt = require('jsonwebtoken');
 const nodemailer = require('nodemailer');
 const crypto = require('crypto');
 const { verifyToken, verifyRole } = require('./middlewares/auth.middleware');
+const adminRoutes = require('./routes/admin.routes');
 const app = express();
 const PORT = 3000;
 const JWT_SECRET = 'khoa_bi_mat_du_an_balo_2005';
@@ -309,6 +310,7 @@ app.delete('/api/cart/remove/:productId',  async (req, res) => {
     res.status(500).json({ message: 'Lỗi xóa sản phẩm', error: err.message });
   }
 });
+app.use('/api/admin', adminRoutes);
 
 // Khởi động server
 app.listen(PORT, () => {

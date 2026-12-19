@@ -1,0 +1,242 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <div>
+    <h3 class="mb-0 fw-bold">Quản lý Sản phẩm Balo</h3>
+    <small class="text-muted">Tổng cộng {{ total }} sản phẩm trong MongoDB</small>
+  </div>
+  <button class="btn btn-primary" (click)="openCreateForm()">
+    <i class="fa-solid fa-plus me-1"></i> Thêm balo mới
+  </button>
+</div>
+
+<!-- Form Thêm / Sửa -->
+@if (showForm) {
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+      <span>{{ editingId ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm mới' }}</span>
+      <button class="btn btn-sm btn-outline-secondary" (click)="cancelForm()">Đóng</button>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-5">
+          <label class="form-label small fw-semibold">Tên balo *</label>
+          <input type="text" class="form-control" [(ngModel)]="form.name" placeholder="VD: Balo Laptop Mikkor...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">SKU</label>
+          <input type="text" class="form-control" [(ngModel)]="form.sku" placeholder="VD: BL-MK-01">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Danh mục</label>
+          <input type="text" class="form-control" [(ngModel)]="form.category" placeholder="Balo Laptop">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Thương hiệu</label>
+          <input type="text" class="form-control" [(ngModel)]="form.brand" placeholder="Mikkor">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Giá gốc (đ)</label>
+          <input type="number" class="form-control" [(ngModel)]="form.price">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label small fw-semibold">Giá khuyến mãi (đ)</label>
+          <input type="number" class="form-control" [(ngModel)]="form.salePrice">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label small fw-semibold">Tồn kho</label>
+          <input type="number" class="form-control" [(ngModel)]="form.stock">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label small fw-semibold">Link ảnh chính</label>
+          <input type="text" class="form-control" [(ngModel)]="form.image" placeholder="/img/balo1.jpg hoặc https://...">
+        </div>
+
+        <!-- Thông số riêng của Balo -->
+        @if (form.specs) {
+          <div class="col-md-2">
+            <label class="form-label small fw-semibold">Dung tích (Lít)</label>
+            <input type="number" class="form-control" [(ngModel)]="form.specs.capacityL">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Size Laptop</label>
+            <input type="text" class="form-control" [(ngModel)]="form.specs.laptopSize" placeholder="15.6 inch">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Chất liệu</label>
+            <input type="text" class="form-control" [(ngModel)]="form.specs.material">
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="chkWaterproof" [(ngModel)]="form.specs.waterproof">
+              <label class="form-check-label small" for="chkWaterproof">Chống nước</label>
+            </div>
+          </div>
+          <div class="col-md-2 d-flex align-items-end">
+            <div class="form-check mb-2">
+              <input class="form-check-input" type="checkbox" id="chkUsb" [(ngModel)]="form.specs.usbPort">
+              <label class="form-check-label small" for="chkUsb">Cổng sạc USB</label>
+            </div>
+          </div>
+        }
+
+        <div class="col-12">
+          <label class="form-label small fw-semibold">Mô tả</label>
+          <textarea class="form-control" rows="2" [(ngModel)]="form.description"></textarea>
+        </div>
+      </div>
+
+      <div class="mt-3 d-flex gap-2 justify-content-end">
+        <button class="btn btn-secondary" (click)="cancelForm()">Hủy</button>
+        <button class="btn btn-success" (click)="saveProduct()">
+          <i class="fa-solid fa-floppy-disk me-1"></i> Lưu sản phẩm
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- Thanh Tìm kiếm & Bộ lọc -->
+<div class="card border-0 shadow-sm mb-3">
+  <div class="card-body">
+    <div class="row g-2">
+      <div class="col-md-4">
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="search"
+          (keyup.enter)="onFilterChange()"
+          placeholder="Tìm theo tên balo hoặc SKU..."
+        >
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" [(ngModel)]="selectedCategory" (change)="onFilterChange()">
+          <option value="">Tất cả danh mục</option>
+          @for (cat of categories; track cat) {
+            <option [value]="cat">{{ getLabel(cat) }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" [(ngModel)]="selectedBrand" (change)="onFilterChange()">
+          <option value="">Tất cả thương hiệu</option>
+          @for (b of brands; track b) {
+            <option [value]="b">{{ getLabel(b) }}</option>
+          }
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select class="form-select" [(ngModel)]="stockStatus" (change)="onFilterChange()">
+          <option value="all">Tất cả tồn kho</option>
+          <option value="in_stock">Còn nhiều (&gt; 5)</option>
+          <option value="low_stock">Sắp hết (1 - 5)</option>
+          <option value="out_of_stock">Hết hàng (0)</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <button class="btn btn-outline-primary w-100" (click)="onFilterChange()">
+          <i class="fa-solid fa-magnifying-glass me-1"></i> Lọc
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bảng Sản phẩm -->
+@if (loading) {
+  <div class="alert alert-info">Đang tải sản phẩm từ MongoDB...</div>
+} @else if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+} @else {
+  <div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Ảnh</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục / Hãng</th>
+            <th>Giá bán</th>
+            <th class="text-center">Tồn kho</th>
+            <th>Thông số</th>
+            <th class="text-end">Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of products; track p._id) {
+            <tr>
+              <td style="width: 70px;">
+                <img
+                    [src]="p.images?.[0] || p.image || '/img/logo_balotrang.png'" alt="{{ p.name }}"
+                 
+                  class="rounded border object-fit-cover"
+                  width="52"
+                  height="52"
+                >
+              </td>
+              <td>
+                <div class="fw-semibold">{{ p.name }}</div>
+                @if (p.sku) {
+                  <small class="text-muted">SKU: {{ p.sku }}</small>
+                }
+              </td>
+              <td>
+                <div>{{ getLabel(p.category) }}</div>
+                <small class="text-muted">{{ getLabel(p.brand) }}</small>
+              </td>
+              <td>
+                @if (p.salePrice && p.salePrice > 0 && p.salePrice < p.price) {
+                  <div class="fw-bold text-danger">{{ p.salePrice | number:'1.0-0' }} đ</div>
+                  <small class="text-muted text-decoration-line-through">{{ p.price | number:'1.0-0' }} đ</small>
+                } @else {
+                  <div class="fw-bold">{{ p.price | number:'1.0-0' }} đ</div>
+                }
+              </td>
+              <td class="text-center">
+                <span
+                  class="badge"
+                  [class]="p.stock <= 0 ? 'bg-danger' : (p.stock <= 5 ? 'bg-warning text-dark' : 'bg-success')"
+                >
+                  {{ p.stock }}
+                </span>
+              </td>
+              <td class="small text-muted">
+                @if (p.specs) {
+                  <div>{{ p.specs.capacityL || '-' }}L | {{ p.specs.laptopSize || '-' }}</div>
+                  <div>
+                    {{ p.specs.waterproof ? 'Chống nước' : '' }}
+                    {{ p.specs.usbPort ? '• USB' : '' }}
+                  </div>
+                } @else {
+                  <span>-</span>
+                }
+              </td>
+              <td class="text-end text-nowrap">
+                <button class="btn btn-sm btn-outline-primary me-1" (click)="openEditForm(p)" title="Sửa">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-danger" (click)="deleteProduct(p)" title="Xóa">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center text-muted py-4">Không tìm thấy sản phẩm nào.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Phân trang -->
+    @if (totalPages > 1) {
+      <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+        <small class="text-muted">Trang {{ page }} / {{ totalPages }}</small>
+        <div class="btn-group btn-group-sm">
+          <button class="btn btn-outline-secondary" [disabled]="page <= 1" (click)="changePage(page - 1)">Trước</button>
+          <button class="btn btn-outline-secondary" [disabled]="page >= totalPages" (click)="changePage(page + 1)">Sau</button>
+        </div>
+      </div>
+    }
+  </div>
+}

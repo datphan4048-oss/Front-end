@@ -93,6 +93,11 @@
           <!-- User & Cart Actions -->
           <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
             @if (currentUser$ | async; as user) {
+            @if (user.role === 'admin') {
+            <a routerLink="/admin" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-semibold text-nowrap">
+              <i class="fa-solid fa-user-shield me-1"></i> Trang Admin
+            </a>
+            }
             <div class="dropdown">
               <button
                 class="btn btn-outline-dark btn-sm rounded-pill px-3 py-2 dropdown-toggle d-flex align-items-center gap-2"
@@ -101,6 +106,10 @@
                 <span class="fw-medium">{{ user.name }}</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-3 p-2 mt-2">
+                @if (user.role === 'admin') {
+                <li><a class="dropdown-item rounded-2 py-2 fw-semibold text-primary" routerLink="/admin"><i
+                      class="fa-solid fa-gauge-high me-2"></i>Quản trị hệ thống</a></li>
+                }
                 <li><a class="dropdown-item rounded-2 py-2" routerLink="/profile"><i
                       class="fa-regular fa-id-card me-2"></i>Hồ sơ cá nhân</a></li>
                 <li><a class="dropdown-item rounded-2 py-2" routerLink="/orders"><i class="fa-solid fa-box me-2"></i>Đơn
@@ -108,11 +117,9 @@
                 <li>
                   <hr class="dropdown-divider">
                 </li>
-                <li>
-                  <button class="dropdown-item rounded-2 py-2 text-danger" (click)="logout()">
-                    <i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất
-                  </button>
-                </li>
+                <button class="dropdown-item rounded-2 py-2 text-danger" (click)="logout()">
+                  <i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất
+                </button>
               </ul>
             </div>
             } @else {

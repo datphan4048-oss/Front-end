@@ -6,9 +6,28 @@ import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
 import { ForgotPassword } from './features/auth/forgot-password/forgot-password';
 import { Profile } from './features/client/profile/profile';
-import { authGuard } from './core/middleware/auth.middleware';
+import { authGuard, roleGuard } from './core/middleware/auth.middleware';
 
 export const routes: Routes = [
+  {
+    path: 'admin',
+    canActivate: [authGuard, roleGuard(['admin'])],
+    loadComponent: () =>
+      import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
+    children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      {
+        path: 'dashboard',
+        loadComponent: () =>
+          import('./layouts/admin-layout/dashboard/dashboard').then((m) => m.AdminDashboard),
+      },
+       {
+        path: 'products',
+        loadComponent: () =>
+          import('./layouts/admin-layout/products/product').then((m) => m.AdminProducts),
+      },
+    ],
+  },
   {
     path: '',
     component: ClientLayout,

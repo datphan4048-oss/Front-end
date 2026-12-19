@@ -19,14 +19,18 @@ export class PaymentQrComponent implements OnInit {
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
-    if (id) {
-      this.order = this.orderService.getOrderById(id);
+   if (id) {
+      this.orderService.getOrderById(id).subscribe({
+        next: (order) => (this.order = order),
+        error: (err) => console.error('Lỗi tải đơn hàng:', err)
+      });
     }
   }
 
   get vietQrUrl(): string {
     if (!this.order) return '';
+    const orderId = this.order._id || this.order.id || '';
     // Thay MB và 0123456789 bằng ngân hàng & STK của bạn
-    return `https://img.vietqr.io/image/MB-0123456789-compact2.png?amount=${this.order.totalPrice}&addInfo=${this.order.id}`;
+   return `https://img.vietqr.io/image/MB-0123456789-compact2.png?amount=${this.order.totalPrice}&addInfo=${orderId}`;
   }
 }
