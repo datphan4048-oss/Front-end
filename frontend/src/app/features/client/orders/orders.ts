@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject ,ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { OrderService } from '../../../core/services/order.service';
@@ -15,7 +15,7 @@ import { Order, OrderStatus } from '../../../core/models/order.model';
 export class OrdersComponent implements OnInit {
   private orderService = inject(OrderService);
   private authService = inject(AuthService);
-
+ private cdr = inject(ChangeDetectorRef);
   orders: Order[] = [];
   selectedStatus: OrderStatus | 'all' = 'all';
   currentUserId = '';
@@ -40,7 +40,10 @@ export class OrdersComponent implements OnInit {
 
   loadOrders(): void {
   this.orderService.getMyOrders().subscribe({
-    next: (orders) => (this.orders = orders),
+      next: (orders) => {
+        this.orders = orders;
+        this.cdr.detectChanges();
+      },
     error: (err) => console.error('Lỗi tải đơn hàng:', err)
   });
 }
@@ -57,13 +60,13 @@ export class OrdersComponent implements OnInit {
   }
 
   cancelOrder(orderId?: string): void {
-  if (!orderId) return;
-  if (!confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) {
+    if (!orderId) return;
+    if (!confirm('Bạn có chắc chắn muốn hủy đơn hàng này?')) return;
+
     this.orderService.cancelOrder(orderId).subscribe({
-    next: () => this.loadOrders(),
-    error: (err) => alert(err?.error?.message || 'Không thể hủy đơn hàng')
-  });
-}
+      next: () => this.loadOrders(),
+      error: (err) => alert(err?.error?.message || 'Không thể hủy đơn hàng')
+    });
   }
   getStatusLabel(status: OrderStatus): string {
     const labels: Record<OrderStatus, string> = {

@@ -2,7 +2,7 @@ import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AdminProduct, AdminService } from '../../../core/services/admin.service';
-
+import { AuthService } from '../../../core/services/auth.service';
 @Component({
   selector: 'app-admin-products',
   standalone: true,
@@ -12,7 +12,10 @@ import { AdminProduct, AdminService } from '../../../core/services/admin.service
 export class AdminProducts implements OnInit {
   private adminService = inject(AdminService);
   private cdr = inject(ChangeDetectorRef);
-
+  private authService = inject(AuthService);
+  get isAdmin(): boolean {
+  return this.authService.hasRole(['admin']);
+}
   loading = true;
   errorMessage = '';
   products: AdminProduct[] = [];
@@ -33,6 +36,7 @@ export class AdminProducts implements OnInit {
   // Form Thêm / Sửa
   showForm = false;
   editingId: string | null = null;
+  uploadingImage = false;
   form: AdminProduct = this.createEmptyForm();
 
   ngOnInit(): void {
@@ -101,17 +105,21 @@ export class AdminProducts implements OnInit {
     this.page = newPage;
     this.loadProducts();
   }
+  previewUrl: string | null = null;
 
   openCreateForm(): void {
     this.editingId = null;
+    this.previewUrl = null;
     this.form = this.createEmptyForm();
     this.showForm = true;
   }
 
   openEditForm(p: AdminProduct): void {
     this.editingId = p._id || null;
+    this.previewUrl = null;
     this.form = {
       ...p,
+      category: typeof p.category === 'object' ? (p.category as any)?.name || '' : p.category || '',
       image: p.images?.[0] || p.image || '',
       specs: {
         capacityL: p.specs?.capacityL ?? 20,
@@ -127,6 +135,32 @@ export class AdminProducts implements OnInit {
   cancelForm(): void {
     this.showForm = false;
     this.editingId = null;
+    this.previewUrl = null;
+  }
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    // Hiển thị ảnh xem trước ngay lập tức từ máy tính
+    this.previewUrl = URL.createObjectURL(file);
+    this.uploadingImage = true;
+    this.cdr.detectChanges();
+
+    this.adminService.uploadImage(file).subscribe({
+      next: (res) => {
+        this.form.image = res.imageUrl;
+        this.uploadingImage = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        alert(err?.error?.message || 'Lỗi upload ảnh!');
+        this.uploadingImage = false;
+        this.previewUrl = null;
+        this.cdr.detectChanges();
+      }
+    });
   }
 
     saveProduct(): void {

@@ -44,23 +44,21 @@
           <!-- Navigation Links -->
           <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
             <li class="nav-item dropdown">
+                          <li class="nav-item dropdown">
               <a class="nav-link dropdown-toggle fw-semibold px-3 py-2 rounded-pill nav-pill-hover" href="#"
                 role="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <i class="fa-solid fa-bag-shopping me-1 text-teal"></i> Danh mục Balo
               </a>
               <ul class="dropdown-menu border-0 shadow-lg rounded-3 p-2 mt-2">
-                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i
-                      class="fa-solid fa-laptop me-2 text-muted"></i>Balo Laptop</a></li>
-                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i
-                      class="fa-solid fa-plane-departure me-2 text-muted"></i>Balo Du Lịch</a></li>
-                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i
-                      class="fa-solid fa-wandles me-2 text-muted"></i>Balo Thời Trang</a></li>
-                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i
-                      class="fa-solid fa-graduation-cap me-2 text-muted"></i>Balo Học Sinh</a></li>
-                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i
-                      class="fa-solid fa-briefcase me-2 text-muted"></i>Balo Văn Phòng</a></li>
-                <li><a class="dropdown-item rounded-2 py-2" routerLink="/"><i
-                      class="fa-solid fa-dumbbell me-2 text-muted"></i>Balo Thể Thao</a></li>
+                @for (cat of categories; track cat.label) {
+                <li>
+                  <a class="dropdown-item rounded-2 py-2"
+                    [routerLink]="['/']"
+                    [queryParams]="cat.value ? { category: cat.value } : {}">
+                    <i class="fa-solid {{ cat.icon }} me-2 text-muted"></i>{{ cat.label }}
+                  </a>
+                </li>
+                }
               </ul>
             </li>
             <li class="nav-item">
@@ -93,9 +91,10 @@
           <!-- User & Cart Actions -->
           <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
             @if (currentUser$ | async; as user) {
-            @if (user.role === 'admin') {
+            @if (user.role === 'admin' || user.role === 'staff') {
             <a routerLink="/admin" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-semibold text-nowrap">
-              <i class="fa-solid fa-user-shield me-1"></i> Trang Admin
+              <i class="fa-solid fa-user-shield me-1"></i>
+              {{ user.role === 'admin' ? 'Trang Admin' : 'Trang Quản Trị' }}
             </a>
             }
             <div class="dropdown">
@@ -106,7 +105,7 @@
                 <span class="fw-medium">{{ user.name }}</span>
               </button>
               <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg rounded-3 p-2 mt-2">
-                @if (user.role === 'admin') {
+                @if (user.role === 'admin' || user.role === 'staff') {
                 <li><a class="dropdown-item rounded-2 py-2 fw-semibold text-primary" routerLink="/admin"><i
                       class="fa-solid fa-gauge-high me-2"></i>Quản trị hệ thống</a></li>
                 }

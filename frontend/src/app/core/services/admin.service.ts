@@ -63,7 +63,16 @@ export interface TopProduct {
   totalSold: number;
   revenue: number;
 }
-
+export interface AdminUser {
+  _id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  address?: string;
+  role: 'user' | 'staff' | 'admin';
+  isActive: boolean;
+  createdAt?: string;
+}
 export interface LowStockProduct {
   _id: string;
   name: string;
@@ -132,4 +141,40 @@ export class AdminService {
   deleteProduct(id: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/products/${id}`);
   }
+
+  uploadImage(file: File): Observable<{ success: boolean; imageUrl: string }> {
+    const formData = new FormData();
+    formData.append('image', file);
+    return this.http.post<{ success: boolean; imageUrl: string }>(`${this.apiUrl}/upload`, formData);
+  }
+    getUsers(query: { search?: string; role?: string } = {}): Observable<{ success: boolean; users: AdminUser[] }> {
+    let params = new HttpParams();
+    if (query.search) params = params.set('search', query.search);
+    if (query.role) params = params.set('role', query.role);
+    return this.http.get<{ success: boolean; users: AdminUser[] }>(`${this.apiUrl}/users`, { params });
+  }
+
+  createUser(data: {
+    name: string;
+    email: string;
+    password: string;
+    phone?: string;
+    address?: string;
+    role: 'user' | 'staff' | 'admin';
+  }): Observable<{ success: boolean; message: string; user: AdminUser }> {
+    return this.http.post<{ success: boolean; message: string; user: AdminUser }>(`${this.apiUrl}/users`, data);
+  }
+
+  updateUserRole(id: string, role: 'user' | 'staff' | 'admin'): Observable<{ success: boolean; message: string; user: AdminUser }> {
+    return this.http.patch<{ success: boolean; message: string; user: AdminUser }>(`${this.apiUrl}/users/${id}/role`, { role });
+  }
+
+  updateUserStatus(id: string, isActive: boolean): Observable<{ success: boolean; message: string; user: AdminUser }> {
+    return this.http.patch<{ success: boolean; message: string; user: AdminUser }>(`${this.apiUrl}/users/${id}/status`, { isActive });
+  }
+
+  deleteUser(id: string): Observable<{ success: boolean; message: string }> {
+    return this.http.delete<{ success: boolean; message: string }>(`${this.apiUrl}/users/${id}`);
+  }
+  
 }

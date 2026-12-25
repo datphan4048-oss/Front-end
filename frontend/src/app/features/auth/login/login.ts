@@ -35,8 +35,8 @@ export class Login implements OnInit {
     this.errorMsg = '';
     this.authService.login(this.email, this.password).subscribe({
       next: (res) => {
-        if (res.user.role === 'admin' || res.user.role === 'staff') {
-          this.router.navigate(['/']); // Bước 5 sẽ đổi thành '/admin'
+               if (res.user.role === 'admin' || res.user.role === 'staff') {
+          this.router.navigate(['/admin']);
         } else {
           this.router.navigate(['/']);
         }

@@ -11,7 +11,7 @@ import { authGuard, roleGuard } from './core/middleware/auth.middleware';
 export const routes: Routes = [
   {
     path: 'admin',
-    canActivate: [authGuard, roleGuard(['admin'])],
+    canActivate: [authGuard, roleGuard(['admin', 'staff'])],
     loadComponent: () =>
       import('./layouts/admin-layout/admin-layout').then((m) => m.AdminLayout),
     children: [
@@ -21,10 +21,21 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./layouts/admin-layout/dashboard/dashboard').then((m) => m.AdminDashboard),
       },
-       {
+      {
         path: 'products',
         loadComponent: () =>
           import('./layouts/admin-layout/products/product').then((m) => m.AdminProducts),
+      },
+      {
+        path: 'orders',
+        loadComponent: () =>
+          import('./layouts/admin-layout/orders/orders').then((m) => m.AdminOrders),
+      },
+      {
+        path: 'users',
+        canActivate: [roleGuard(['admin'])],
+        loadComponent: () =>
+          import('./layouts/admin-layout/users/users').then((m) => m.AdminUsers),
       },
     ],
   },

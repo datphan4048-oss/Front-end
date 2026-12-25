@@ -27,7 +27,12 @@
         </div>
         <div class="col-md-2">
           <label class="form-label small fw-semibold">Danh mục</label>
-          <input type="text" class="form-control" [(ngModel)]="form.category" placeholder="Balo Laptop">
+          <select class="form-select" [(ngModel)]="form.category">
+            <option value="">-- Chọn danh mục --</option>
+            @for (cat of categories; track cat) {
+              <option [value]="getLabel(cat)">{{ getLabel(cat) }}</option>
+            }
+          </select>
         </div>
         <div class="col-md-2">
           <label class="form-label small fw-semibold">Thương hiệu</label>
@@ -35,20 +40,25 @@
         </div>
 
         <div class="col-md-3">
-          <label class="form-label small fw-semibold">Giá gốc (đ)</label>
+          <label class="form-label small fw-semibold">Giá Tiền (đ)</label>
           <input type="number" class="form-control" [(ngModel)]="form.price">
-        </div>
-        <div class="col-md-3">
-          <label class="form-label small fw-semibold">Giá khuyến mãi (đ)</label>
-          <input type="number" class="form-control" [(ngModel)]="form.salePrice">
         </div>
         <div class="col-md-2">
           <label class="form-label small fw-semibold">Tồn kho</label>
           <input type="number" class="form-control" [(ngModel)]="form.stock">
         </div>
-        <div class="col-md-4">
-          <label class="form-label small fw-semibold">Link ảnh chính</label>
-          <input type="text" class="form-control" [(ngModel)]="form.image" placeholder="/img/balo1.jpg hoặc https://...">
+               <div class="col-md-4">
+          <label class="form-label small fw-semibold">Hình ảnh chính</label>
+          <input type="file" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+          @if (uploadingImage) {
+            <small class="text-primary d-block mt-1">Đang tải ảnh lên...</small>
+          }
+          @if (previewUrl || form.image) {
+            <div class="d-flex align-items-center gap-2 mt-2">
+              <img [src]="previewUrl || form.image" alt="Preview" class="rounded border" style="width: 48px; height: 48px; object-fit: cover;">
+              <small class="text-muted text-truncate">{{ form.image || 'Ảnh vừa chọn' }}</small>
+            </div>
+          }
         </div>
 
         <!-- Thông số riêng của Balo -->
@@ -64,18 +74,6 @@
           <div class="col-md-3">
             <label class="form-label small fw-semibold">Chất liệu</label>
             <input type="text" class="form-control" [(ngModel)]="form.specs.material">
-          </div>
-          <div class="col-md-2 d-flex align-items-end">
-            <div class="form-check mb-2">
-              <input class="form-check-input" type="checkbox" id="chkWaterproof" [(ngModel)]="form.specs.waterproof">
-              <label class="form-check-label small" for="chkWaterproof">Chống nước</label>
-            </div>
-          </div>
-          <div class="col-md-2 d-flex align-items-end">
-            <div class="form-check mb-2">
-              <input class="form-check-input" type="checkbox" id="chkUsb" [(ngModel)]="form.specs.usbPort">
-              <label class="form-check-label small" for="chkUsb">Cổng sạc USB</label>
-            </div>
           </div>
         }
 
@@ -210,13 +208,15 @@
                   <span>-</span>
                 }
               </td>
-              <td class="text-end text-nowrap">
+                            <td class="text-end text-nowrap">
                 <button class="btn btn-sm btn-outline-primary me-1" (click)="openEditForm(p)" title="Sửa">
                   <i class="fa-solid fa-pen"></i>
                 </button>
-                <button class="btn btn-sm btn-outline-danger" (click)="deleteProduct(p)" title="Xóa">
-                  <i class="fa-solid fa-trash"></i>
-                </button>
+                @if (isAdmin) {
+                  <button class="btn btn-sm btn-outline-danger" (click)="deleteProduct(p)" title="Xóa">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                }
               </td>
             </tr>
           } @empty {

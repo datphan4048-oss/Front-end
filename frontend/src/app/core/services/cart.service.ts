@@ -45,13 +45,24 @@ export class CartService {
       error: (err) => console.error('Lỗi tải giỏ hàng:', err)
     });
   }
+  addToCart(product: any, quantity: number = 1): boolean {
+    if (!this.authService.getToken()) {
+      alert('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!');
+      return false;
+    }
 
-  addToCart(product: any, quantity: number = 1): void {
     const productId = product._id?.$oid || product._id || product.id;
     this.http.post<any[]>(`${this.API_URL}/add`, { productId, quantity }).subscribe({
-      next: (items) => this.cartItemsSubject.next(this.mapBackendItems(items)),
-      error: (err) => console.error('Lỗi thêm giỏ hàng:', err)
+      next: (items) => {
+        this.cartItemsSubject.next(this.mapBackendItems(items));
+        alert(`Đã thêm "${product.name}" vào giỏ hàng!`);
+      },
+      error: (err) => {
+        console.error('Lỗi thêm giỏ hàng:', err);
+        alert(err.error?.message || 'Không thể thêm vào giỏ hàng!');
+      }
     });
+    return true;
   }
 
   updateQuantity(productId: string, quantity: number): void {
@@ -75,7 +86,12 @@ export class CartService {
   getTotalPrice(): number {
     return this.cartItemsSubject.getValue().reduce((sum, item) => sum + (item.price * item.quantity), 0);
   }
-  clearCart(): void {
-  this.cartItemsSubject.next([]);
-}
+    clearCart(): void {
+    this.cartItemsSubject.next([]);
+    if (this.authService.getToken()) {
+      this.http.delete(`${this.API_URL}/clear`).subscribe({
+        error: (err) => console.error('Lỗi xóa giỏ hàng:', err)
+      });
+    }
+  }
 }

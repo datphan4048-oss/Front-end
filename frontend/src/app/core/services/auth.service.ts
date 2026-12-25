@@ -72,4 +72,11 @@ export class AuthService {
     localStorage.removeItem('user');
     this.currentUserSubject.next(null);
   }
+  changePassword(payload: {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}): Observable<{ message: string }> {
+  return this.http.put<{ message: string }>(`${this.apiUrl}/users/change-password`, payload);
+}
 }

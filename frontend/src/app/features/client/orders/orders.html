@@ -15,11 +15,11 @@
   </div>
 
   <!-- Danh sách đơn hàng -->
-  @for (order of filteredOrders; track order.id) {
+    @for (order of filteredOrders; track (order._id || order.id)) {
     <div class="order-card">
       <div class="order-header">
         <div>
-          <span class="order-id">Mã đơn: #{{ order.id }}</span>
+          <span class="order-id">Mã đơn: #{{ order._id || order.id }}</span>
           <span class="order-date">{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
         </div>
         <span class="order-status" [ngClass]="'status-' + order.status">

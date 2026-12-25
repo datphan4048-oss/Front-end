@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { CartService } from '../../../core/services/cart.service';
@@ -12,15 +12,17 @@ import { CartItem } from '../../../core/models/cart.model';
   styleUrl: './cart.scss'
 })
 export class CartComponent implements OnInit {
+  private cartService = inject(CartService);
+  private cdr = inject(ChangeDetectorRef);
+
   cartItems: CartItem[] = [];
   totalPrice: number = 0;
-
-  constructor(private cartService: CartService) {}
 
   ngOnInit(): void {
     this.cartService.cartItems$.subscribe(items => {
       this.cartItems = items;
       this.totalPrice = this.cartService.getTotalPrice();
+      this.cdr.detectChanges();
     });
   }
 

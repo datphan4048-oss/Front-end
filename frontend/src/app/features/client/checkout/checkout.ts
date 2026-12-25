@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit,ChangeDetectorRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -20,6 +20,7 @@ export class CheckoutComponent implements OnInit {
   private orderService = inject(OrderService);
   private authService = inject(AuthService);
   private router = inject(Router);
+  private cdr = inject(ChangeDetectorRef);
 
   cartItems: CartItem[] = [];
   totalPrice = 0;
@@ -35,18 +36,19 @@ export class CheckoutComponent implements OnInit {
     this.cartService.cartItems$.subscribe(items => {
       this.cartItems = items;
       this.totalPrice = this.cartService.getTotalPrice();
+        this.cdr.detectChanges();
     });
 
     this.authService.currentUser$.subscribe(user => {
       if (user) {
         this.customerName = user.name || '';
+         this.cdr.detectChanges();
       }
     });
   }
 
   get vietQrUrl(): string {
-    // Thay MB và 0123456789 bằng ngân hàng & STK của bạn
-    return `https://img.vietqr.io/image/MB-0123456789-compact2.png?amount=${this.totalPrice}&addInfo=${this.orderCode}`;
+    return `https://img.vietqr.io/image/MB-3312951579720-compact2.png?amount=${this.totalPrice}&addInfo=${encodeURIComponent(this.orderCode)}&accountName=PHAN%20TAN%20DAT`;
   }
 
   placeOrder(): void {

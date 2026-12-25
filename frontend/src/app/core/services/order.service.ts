@@ -1,8 +1,7 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { Order } from '../models/order.model';
-
+import { Order, OrderStatus } from '../models/order.model';
 @Injectable({
   providedIn: 'root'
 })
@@ -24,5 +23,15 @@ export class OrderService {
 
   cancelOrder(orderId: string): Observable<Order> {
     return this.http.patch<Order>(`${this.API_URL}/${orderId}/cancel`, {});
+  }
+    getAllOrdersAdmin(status = 'all', search = ''): Observable<Order[]> {
+    let params = new HttpParams();
+    if (status && status !== 'all') params = params.set('status', status);
+    if (search.trim()) params = params.set('search', search.trim());
+    return this.http.get<Order[]>(`${this.API_URL}/admin/all`, { params });
+  }
+
+  updateOrderStatusAdmin(orderId: string, status: OrderStatus): Observable<Order> {
+    return this.http.patch<Order>(`${this.API_URL}/admin/${orderId}/status`, { status });
   }
 }

@@ -1,26 +1,23 @@
+ @if (isMobileOpen) {
+    <div class="sidebar-backdrop d-md-none" (click)="closeMobileSidebar()"></div>
+  }
 <div class="admin-wrapper d-flex min-vh-100">
   <!-- Sidebar -->
-   <aside
-    class="admin-sidebar bg-dark text-white d-flex flex-column"
-    [class.collapsed]="isSidebarCollapsed"
-    [class.mobile-open]="isMobileOpen"
-  >
+  <aside class="admin-sidebar bg-dark text-white d-flex flex-column" [class.collapsed]="isSidebarCollapsed"
+    [class.mobile-open]="isMobileOpen">
     <div class="sidebar-header p-3 border-bottom border-secondary d-flex align-items-center justify-content-between">
       <a routerLink="/admin/dashboard" class="text-white text-decoration-none fw-bold fs-5">
         <i class="fa-solid fa-bag-shopping me-2 text-warning"></i>
         @if (!isSidebarCollapsed) {
-          <span>Balo Admin</span>
+        <span>Balo Admin</span>
         }
       </a>
     </div>
 
     <ul class="nav nav-pills flex-column p-2 gap-1 flex-grow-1">
       <li class="nav-item">
-        <a
-          routerLink="/admin/dashboard"
-          routerLinkActive="active"
-          class="nav-link text-white d-flex align-items-center gap-2"
-        >
+        <a routerLink="/admin/dashboard" routerLinkActive="active"
+          class="nav-link text-white d-flex align-items-center gap-2">
           <i class="fa-solid fa-chart-line"></i>
           @if (!isSidebarCollapsed) { <span>Tổng quan</span> }
         </a>
@@ -28,33 +25,35 @@
 
       <!-- Các mục dưới đây sẽ mở ở Phần 2, 3, 4, 5 -->
       <li class="nav-item">
-        <span class="nav-link text-secondary d-flex align-items-center gap-2" title="Mở ở Phần 2">
-          <i class="fa-solid fa-layer-group"></i>
-          @if (!isSidebarCollapsed) { <span>Danh mục &amp; Hãng (P2)</span> }
-        </span>
-      </li>
-     <li class="nav-item">
-        <a
-          routerLink="/admin/products"
-          routerLinkActive="active"
-          class="nav-link text-white d-flex align-items-center gap-2"
-        >
+        <a routerLink="/admin/products" routerLinkActive="active"
+          class="nav-link text-white d-flex align-items-center gap-2">
           <i class="fa-solid fa-suitcase-rolling"></i>
           @if (!isSidebarCollapsed) { <span>Sản phẩm Balo</span> }
         </a>
       </li>
-      <li class="nav-item">
-        <span class="nav-link text-secondary d-flex align-items-center gap-2" title="Mở ở Phần 4">
+            <li class="nav-item">
+        <a
+          routerLink="/admin/orders"
+          routerLinkActive="active"
+          class="nav-link text-white d-flex align-items-center gap-2"
+        >
           <i class="fa-solid fa-receipt"></i>
-          @if (!isSidebarCollapsed) { <span>Đơn hàng (P4)</span> }
-        </span>
+          @if (!isSidebarCollapsed) { <span>Đơn hàng</span> }
+        </a>
       </li>
-      <li class="nav-item">
-        <span class="nav-link text-secondary d-flex align-items-center gap-2" title="Mở ở Phần 5">
-          <i class="fa-solid fa-users"></i>
-          @if (!isSidebarCollapsed) { <span>Khách hàng (P5)</span> }
-        </span>
-      </li>
+        @if (currentUser?.role === 'admin') {
+        <li class="nav-item">
+          <a
+            routerLink="/admin/users"
+            routerLinkActive="active"
+            (click)="closeMobileSidebar()"
+            class="nav-link text-white d-flex align-items-center gap-2"
+          >
+            <i class="fa-solid fa-users"></i>
+            @if (!isSidebarCollapsed) { <span>Khách hàng &amp; Nhân viên</span> }
+          </a>
+        </li>
+      }
     </ul>
 
     <div class="p-3 border-top border-secondary">
@@ -66,7 +65,7 @@
   </aside>
 
   <!-- Main Content -->
-   <div class="admin-main flex-grow-1 d-flex flex-column bg-light" style="min-width: 0;">
+  <div class="admin-main flex-grow-1 d-flex flex-column bg-light" style="min-width: 0;">
     <!-- Topbar -->
     <header class="bg-white border-bottom px-4 py-2 d-flex align-items-center justify-content-between shadow-sm">
       <button class="btn btn-outline-secondary btn-sm" (click)="toggleSidebar()">
@@ -85,7 +84,7 @@
     </header>
 
     <!-- Page Body -->
-      <main class="p-3 p-md-4 flex-grow-1">
+    <main class="p-3 p-md-4 flex-grow-1">
       <router-outlet />
     </main>
   </div>

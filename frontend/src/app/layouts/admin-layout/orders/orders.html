@@ -1,0 +1,146 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0 fw-bold">Quản lý Đơn hàng</h4>
+  <button class="btn btn-outline-primary btn-sm" (click)="loadOrders()">
+    <i class="fa-solid fa-rotate-right me-1"></i> Làm mới
+  </button>
+</div>
+
+<!-- Bộ lọc -->
+<div class="card shadow-sm mb-3">
+  <div class="card-body row g-2">
+    <div class="col-md-5">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Tìm theo tên khách, SĐT, địa chỉ..."
+        [(ngModel)]="search"
+        (keyup.enter)="loadOrders()"
+      />
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="statusFilter" (change)="loadOrders()">
+        <option value="all">Tất cả trạng thái</option>
+        <option value="pending">Chờ xác nhận</option>
+        <option value="confirmed">Đã xác nhận</option>
+        <option value="shipping">Đang giao</option>
+        <option value="completed">Hoàn thành</option>
+        <option value="cancelled">Đã hủy</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100" (click)="loadOrders()">Tìm kiếm</button>
+    </div>
+  </div>
+</div>
+
+@if (loading) {
+  <div class="text-center py-5">Đang tải đơn hàng...</div>
+} @else if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+} @else {
+  <div class="card shadow-sm">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Khách hàng</th>
+            <th>SĐT</th>
+            <th>Thanh toán</th>
+            <th>Tổng tiền</th>
+            <th>Ngày đặt</th>
+            <th>Trạng thái</th>
+            <th class="text-end">Thao tác</th>
+          </tr>
+                <tbody>
+          @for (order of orders; track order._id || order.id) {
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ order.customerName }}</div>
+                <small class="text-muted">{{ order.address }}</small>
+              </td>
+              <td>{{ order.phone }}</td>
+              <td>
+                <span class="badge bg-secondary">{{ order.paymentMethod }}</span>
+              </td>
+              <td class="fw-bold text-danger">{{ order.totalPrice | number }} đ</td>
+              <td>{{ order.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <select
+                    class="form-select form-select-sm"
+                    [ngClass]="getStatusSelectClass(order)"
+                    [(ngModel)]="draftStatuses[getOrderId(order)]"
+                  >
+                    <option value="pending" class="bg-white text-warning fw-semibold">Chờ xác nhận</option>
+                    <option value="confirmed" class="bg-white text-info fw-semibold">Đã xác nhận</option>
+                    <option value="shipping" class="bg-white text-primary fw-semibold">Đang giao</option>
+                    <option value="completed" class="bg-white text-success fw-semibold">Hoàn thành</option>
+                    <option value="cancelled" class="bg-white text-danger fw-semibold">Đã hủy</option>
+                  </select>
+
+                  <button
+                    class="btn btn-sm btn-success text-nowrap"
+                    [disabled]="!hasStatusChanged(order) || savingOrderId === getOrderId(order)"
+                    (click)="saveStatus(order)"
+                  >
+                    @if (savingOrderId === getOrderId(order)) {
+                      Đang lưu...
+                    } @else {
+                      Lưu
+                    }
+                  </button>
+                </div>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-info" (click)="viewDetail(order)">
+                  Chi tiết
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="text-center py-4 text-muted">Không có đơn hàng nào.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}
+
+<!-- Chi tiết đơn hàng -->
+@if (selectedOrder) {
+  <div class="card shadow-sm mt-3 border-primary">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <span>Chi tiết đơn: {{ selectedOrder._id || selectedOrder.id }}</span>
+      <button class="btn btn-sm btn-light" (click)="closeDetail()">Đóng</button>
+    </div>
+    <div class="card-body">
+      <p class="mb-1"><strong>Khách hàng:</strong> {{ selectedOrder.customerName }} - {{ selectedOrder.phone }}</p>
+      <p class="mb-1"><strong>Địa chỉ:</strong> {{ selectedOrder.address }}</p>
+      @if (selectedOrder.note) {
+        <p class="mb-2"><strong>Ghi chú:</strong> {{ selectedOrder.note }}</p>
+      }
+      <table class="table table-sm table-bordered mt-2 mb-0">
+        <thead>
+          <tr>
+            <th>Sản phẩm</th>
+            <th>Đơn giá</th>
+            <th>SL</th>
+            <th>Thành tiền</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of selectedOrder.items; track item.productId) {
+            <tr>
+              <td>{{ item.name }}</td>
+              <td>{{ item.price | number }} đ</td>
+              <td>{{ item.quantity }}</td>
+              <td>{{ item.price * item.quantity | number }} đ</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

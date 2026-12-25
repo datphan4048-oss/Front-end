@@ -41,4 +41,33 @@ export class Profile implements OnInit {
       error: (err) => alert(err.error?.message || 'Cập nhật thất bại!')
     });
   }
+  passwordMessage: string = '';
+passwordError: string = '';
+passwordForm = {
+  currentPassword: '',
+  newPassword: '',
+  confirmPassword: ''
+};
+
+onChangePassword(): void {
+  this.passwordMessage = '';
+  this.passwordError = '';
+
+  if (this.passwordForm.newPassword !== this.passwordForm.confirmPassword) {
+    this.passwordError = 'Xác nhận mật khẩu mới không khớp!';
+    return;
+  }
+
+  this.authService.changePassword(this.passwordForm).subscribe({
+    next: (res) => {
+      this.passwordMessage = res.message || 'Đổi mật khẩu thành công!';
+      this.passwordForm = { currentPassword: '', newPassword: '', confirmPassword: '' };
+      this.cdr.detectChanges();
+    },
+    error: (err) => {
+      this.passwordError = err.error?.message || 'Đổi mật khẩu thất bại!';
+      this.cdr.detectChanges();
+    }
+  });
+}
 }

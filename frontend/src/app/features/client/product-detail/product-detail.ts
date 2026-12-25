@@ -65,13 +65,11 @@ export class ProductDetail implements OnInit {
     }
   }
 
-  addToCart(goToCart: boolean = false): void {
-  if (!this.product) return;
-  this.cartService.addToCart(this.product, this.quantity);
-  if (goToCart) {
-    this.router.navigate(['/cart']);
-  } else {
-    alert(`Đã thêm ${this.quantity} "${this.product.name}" vào giỏ hàng!`);
+   addToCart(goToCart: boolean = false): void {
+    if (!this.product) return;
+    const ok = this.cartService.addToCart(this.product, this.quantity);
+    if (ok && goToCart) {
+      this.router.navigate(['/cart']);
+    }
   }
-}
 }
